@@ -140,13 +140,8 @@
     function fit() {
       var root = document.documentElement;
       var w = root.clientWidth, h = root.clientHeight;
-      var z = w <= 480 ? w / 281 : (w >= 1000 ? w / 1270 : 1);
-      for (var i = 0; i < 4; i++) {
-        document.body.style.zoom = String(z);
-        var need = document.querySelector(".intro").getBoundingClientRect().bottom;
-        if (need <= h + 1) break;
-        z = z * h / need;
-      }
+      var z = w <= 480 ? w / 372 : (w >= 1000 ? w / 1270 : 1);
+      document.body.style.zoom = String(z);   /* always fill the width edge to edge; no shrink-to-fit (it left uneven side gaps) */
     }
     fit();
     window.addEventListener("resize", fit);

@@ -174,17 +174,12 @@
   function fit() {
     var root = document.documentElement;
     var w = root.clientWidth, h = root.clientHeight;
-    var z = w <= 480 ? w / 281 : (w >= 1000 ? w / 1270 : 1);
+    var z = w <= 480 ? w / 372 : (w >= 1000 ? w / 1270 : 1);
     sec.classList.add("is-measuring");
-    for (var i = 0; i < 4; i++) {
-      document.body.style.zoom = String(z);
-      /* the embed height in layout units, so the phone layout centres in it */
-      sec.style.setProperty("--room", w <= 480 ? (h / z) + "px" : "auto");
-      hold();
-      var need = root.scrollHeight;
-      if (need <= h + 1) break;
-      z = z * h / need;
-    }
+    document.body.style.zoom = String(z);   /* always fill the width edge to edge; no shrink-to-fit */
+    /* the embed height in layout units, so the phone layout centres in it */
+    sec.style.setProperty("--room", w <= 480 ? (h / z) + "px" : "auto");
+    hold();
     sec.classList.remove("is-measuring");
   }
   fit();
