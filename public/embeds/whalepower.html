@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhalePower | Slow Stream</title>
+<!-- Slow Stream "Watch" page: WhalePower, the Canadian innovation row (Greg,
+     2026-12-05). Replaces the native Wix text row under the puffin gallery.
+     Two lavender tunnel arches stand on the bottom edge of the band: each shows
+     its title, and hover, focus or a tap swaps in the text (the progressive
+     reveal, the same pattern as east-west.html). The maple leaf and the violet
+     award band sit on the right. Copy is Greg's, verbatim.
+     Hosted at ooos.ca/embeds/whalepower.html: point a Wix Embed HTML element at
+     it with Website address. Desktop frame: 1270 wide, about 300 high; phones about 684 high at 372 wide. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; padding: 0; }
+  h3, p { margin: 0; }
+
+  .wp {
+    display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.15fr); align-items: center; gap: clamp(20px, 3vw, 56px);
+    min-height: 100%; padding: clamp(28px, 3.2vw, 52px) 0 0 clamp(20px, 2.7vw, 52px);
+    color: #06021C; background: linear-gradient(90deg, #F6F6FB 0%, #ECEBF8 60%, #E6E6FA 100%);
+    font-family: Poppins, "Century Gothic", Arial, sans-serif; overflow-wrap: break-word;
+  }
+
+  /* the two arches stand on the band's bottom edge */
+  .wp__copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 48px); align-items: end; align-self: end; }
+
+  /* the arch: wide rounded top, straight sides, flat base. The title faces front;
+     the text takes its place on hover, focus or tap. Both share one cell, so the arch never jumps. */
+  .arch {
+    position: relative; display: grid; place-items: center; aspect-ratio: 1.7;
+    padding: 13% 11% 6%; border-radius: 50% 50% 0 0 / 66% 66% 0 0; text-align: center; color: #06021C;
+    cursor: pointer; outline: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+    background:
+      radial-gradient(70% 60% at 50% 16%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, #F3EFFF 0%, #E2D7FB 62%, #D3C3F7 100%);
+  }
+  .arch > h3, .arch > p { grid-area: 1 / 1; transition: opacity .28s ease, transform .38s cubic-bezier(.34, 1.56, .64, 1); }
+  .arch > h3 { font: 700 clamp(1.15rem, 1.7vw, 2rem) / 1.25 Poppins, sans-serif; text-wrap: balance; }
+  .arch > p { font: 400 clamp(.95rem, 1.15vw, 1.3rem) / 1.5 Poppins, sans-serif; text-wrap: balance; opacity: 0; transform: scale(.82); }
+  .arch.is-open > h3, .arch:focus-visible > h3 { opacity: 0; transform: scale(1.35); }
+  .arch.is-open > p, .arch:focus-visible > p { opacity: 1; transform: none; }
+  @media (hover: hover) {
+    .arch:hover > h3 { opacity: 0; transform: scale(1.35); }
+    .arch:hover > p { opacity: 1; transform: none; }
+  }
+  .arch:focus-visible { outline: 3px solid #8A3CF6; outline-offset: 4px; }
+
+  /* the award: the maple leaf, then a band that deepens to violet at the frame's right edge */
+  .wp__award { position: relative; display: flex; align-items: center; min-height: clamp(96px, 7.6vw, 140px); margin-bottom: clamp(28px, 3.2vw, 52px); }
+  .wp__award::before { content: ""; position: absolute; inset: 0 0 0 clamp(30px, 3.2vw, 58px);
+    background: linear-gradient(90deg, rgba(230, 230, 250, 0) 0%, rgba(196, 170, 250, .75) 40%, #8A3CF6 78%, #6C0BF4 100%); }
+  .wp__leaf { position: relative; z-index: 1; flex: none; width: clamp(76px, 7.2vw, 128px); height: auto; filter: drop-shadow(0 6px 8px rgba(6, 2, 28, .18)); }
+  .wp__award p { position: relative; z-index: 1; flex: 1; padding: 0 clamp(16px, 2vw, 36px); text-align: center; color: #06021C;
+    font-size: clamp(1rem, 1.26vw, 1.5rem); line-height: 1.45; }
+  .wp__award strong { font-weight: 700; }
+
+  /* phones: arches stacked, the award below them, edge to edge */
+  @media (max-width: 767px) {
+    .wp { grid-template-columns: 1fr; gap: 0; padding: 28px 0 0; }
+    .wp__copy { grid-template-columns: 1fr; justify-items: center; gap: 14px; padding: 0 20px; }
+    .arch { width: min(100%, 26rem); aspect-ratio: 1.45; }
+    .arch > p { font-size: 1rem; }
+    .wp__award { margin: 24px 0 0; padding: 14px 0 14px 10px; }
+    .wp__award::before { inset: 0; background: linear-gradient(90deg, rgba(230, 230, 250, 0) 0%, rgba(196, 170, 250, .75) 30%, #8A3CF6 72%, #6C0BF4 100%); }
+    .wp__leaf { width: 72px; }
+    .wp__award p { font-size: 1rem; padding: 0 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arch > h3, .arch > p { transition: opacity .2s linear; transform: none !important; }
+  }
+  @media (forced-colors: active) {
+    .wp { color: CanvasText; background: Canvas; }
+    .arch { border: 1px solid CanvasText; }
+    .wp__award::before { content: none; }
+  }
+</style>
+
+<style id="ss-edge">
+/* Strip-matched edges: the band runs to every frame edge; the page ground is its lightest tone. (No side fade: Greg, 2026-12-04.) */
+:root { --ss-edge: #F6F6FB; }
+html { background-color: var(--ss-edge); }
+</style>
+</head>
+<body>
+  <section class="wp" aria-label="WhalePower">
+    <div class="wp__copy">
+      <div class="arch" tabindex="0"><h3>Canadian Innovation</h3><p>WhalePower is a Canadian virtual IP company that designs biomimetic blade technology.</p></div>
+      <div class="arch" tabindex="0"><h3>Cross-sector collaboration</h3><p>WhalePower works with experts in complex fabrication and computational fluid dynamics to develop practical solutions for land, sea, and air</p></div>
+    </div>
+    <div class="wp__award">
+      <img class="wp__leaf" src="https://static.wixstatic.com/media/c5af32_3f00a0e1e0334af3bea2ff0ed439aa01~mv2.png" width="1120" height="1318" alt="Orange maple leaf">
+      <p><strong>European Inventor Award Finalists</strong><br>European Patent Office (2018)</p>
+    </div>
+  </section>
+
+<script>
+  /* tap or Enter opens an arch (hover and focus already do on desktop); one open at a time */
+  document.querySelectorAll(".arch").forEach(function (b, _, all) {
+    function set(el, on) { el.classList.toggle("is-open", on); }
+    function flip() { var on = !b.classList.contains("is-open"); all.forEach(function (o) { set(o, false); }); set(b, on); }
+    b.addEventListener("click", flip);
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+      if (e.key === "Escape") set(b, false);
+    });
+  });
+</script>
+</body>
+</html>
