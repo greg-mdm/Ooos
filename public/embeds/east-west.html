@@ -16,29 +16,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  html, body { height: 100%; margin: 0; padding: 0; }
   h1, h3, p { margin: 0; }
 
   .east-west {
     --panel-gutter: 12%;
+    display: flex; flex-direction: column; min-height: 100%;
     color: #E8ECF4; background: #0F0222;
     font-family: Poppins, "Century Gothic", Arial, sans-serif; font-weight: 500; overflow-wrap: break-word;
   }
 
   /* light band: the Toronto line on the left, the heading on the right */
   .caption {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.2rem clamp(1.5rem, 3vw, 3rem);
+    display: flex; align-items: center;
     min-block-size: 6rem; padding: 1.4rem var(--panel-gutter);
     color: #241C34; background-color: #F2EFF7;
     background-image: radial-gradient(ellipse at 30% 70%, #DFDAEF, transparent 65%), linear-gradient(105deg, #E7E2F5, #F8F7FA);
     font-size: 1.375rem; font-weight: 400; line-height: 1.45;
   }
-  .caption__head { text-align: right; color: #06021C; }
-  .caption__head h1 { font-size: 1.375rem; font-weight: 700; line-height: 1.12; letter-spacing: .012em; }
-  .caption__head .subtitle { margin-top: .35rem; font-size: 1.5rem; line-height: 1.4; color: #333333; }
-
+  /* the heading now sits on the windowsill of the photo above (Greg, 2026-12-05: east-west-title.html);
+     it stays here for screen readers only, so the section keeps its name */
+  .caption__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  
   /* dark band: two tunnel arches standing on its bottom edge */
-  .inner { padding: clamp(2rem, 3.4vw, 3.5rem) var(--panel-gutter) 0; }
+  .inner { flex: 1 1 auto; display: flex; align-items: flex-end; padding: clamp(2rem, 3.4vw, 3.5rem) var(--panel-gutter) 0; }
+  .inner > .paths { width: 100%; }
   .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4rem); row-gap: 0; justify-items: center; align-items: end; }
 
   /* the arch: a wide rounded top, straight sides, a flat base. The title faces front;
@@ -71,9 +73,7 @@
 
   @media (max-width: 48rem) {
     .east-west { --panel-gutter: clamp(1.25rem, 5vw, 2.5rem); }
-    .caption { grid-template-columns: 1fr; min-block-size: auto; font-size: 1.125rem; }
-    .caption__head { text-align: left; }
-    .caption__head .subtitle { font-size: 1.25rem; }
+    .caption { min-block-size: auto; font-size: 1.125rem; }
     .inner { padding-top: 1.75rem; }
     .paths { grid-template-columns: 1fr; }
     .arch { aspect-ratio: 1.4; }
