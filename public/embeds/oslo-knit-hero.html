@@ -204,6 +204,61 @@
 
   @media (prefers-reduced-motion: reduce) { .kh__heart img, .kh__zoom img { animation: none; } .kh__chip { transition: none; } }
   @container (max-width: 600px) { .kh__chip { font-size: 11px; top: 8%; } }
+
+  /* SKANDI CAN and Sinnataggen as an open magazine spread (Greg, 2026-12-04; from the headless pilot):
+     a light page and a dark page meeting at a shaded fold on the saved lavender wave ground, gloss across
+     the paper, a soft shadow under the book. No divider lines, no grey panels: each fact block hangs off
+     a fading violet rule instead. */
+  .kh .kp:not(.kp--top) {
+    --ink: #06021C; --gap: clamp(20px, 4cqw, 72px);
+    --paper: url(https://static.wixstatic.com/media/c5af32_0340175e9ade4f38aba164549303e3ea~mv2.jpg/v1/fill/w_1920,h_375,al_c,q_80/c5af32_0340175e9ade4f38aba164549303e3ea~mv2.jpg);
+    position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border: 0; background: transparent;
+    padding: clamp(36px, 5cqw, 96px) var(--gap) clamp(56px, 6.5cqw, 120px);
+  }
+  .kh .kp:not(.kp--top)::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--paper) center / 100% 100% no-repeat, #D9CCF3; }
+  .kh .kp:not(.kp--top)::after {
+    content: ""; position: absolute; z-index: -1; left: calc(var(--gap) + 3%); right: calc(var(--gap) + 3%);
+    bottom: clamp(22px, 3cqw, 64px); height: clamp(28px, 3.4cqw, 64px); border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(6, 2, 28, .55), rgba(6, 2, 28, 0)); filter: blur(10px);
+  }
+  .kh .kp__look {
+    position: relative; padding: clamp(28px, 3.6cqw, 72px) clamp(22px, 3.4cqw, 68px);
+    box-shadow: 0 -10px 18px -14px rgba(6, 2, 28, .45), 0 14px 26px -12px rgba(6, 2, 28, .45);
+  }
+  .kh .kp__look::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(118deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, .14) 82%, rgba(255, 255, 255, 0) 100%);
+    mix-blend-mode: soft-light;
+  }
+  .kh .kp__look > * { position: relative; z-index: 1; }
+  .kh .kp__look:first-child {
+    border-radius: 6px 2px 2px 6px;
+    background: linear-gradient(90deg, rgba(6, 2, 28, 0) 88%, rgba(6, 2, 28, .07) 96%, rgba(6, 2, 28, .2) 100%), linear-gradient(160deg, #FFFFFF 0%, #F8F9F9 45%, #EEEAF8 100%);
+  }
+  .kh .kp__look:last-child {
+    --ink: #F8F9F9; color: #F1F0F2; border-radius: 2px 6px 6px 2px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .18) 4%, rgba(0, 0, 0, 0) 12%), radial-gradient(120% 90% at 55% 35%, #33224D 0%, #1C1030 45%, #0B0418 100%);
+  }
+  .kh .kp__look:last-child::after { mix-blend-mode: screen; opacity: .35; }
+  .kh .kp__look h2, .kh .kp__look h3, .kh .kp__look strong { color: var(--ink); }
+  .kh .kp__look:first-child .kp__lede { color: #3B0A9E; }
+  .kh .kp__look:last-child .kp__lede { color: #D3C2FF; }
+  .kh .kp__look:last-child p, .kh .kp__look:last-child li { color: #E6E6FA; }
+  .kh .kp__look .kp__row {
+    padding: 4px 0 4px clamp(14px, 1.4cqw, 26px); border-radius: 0; color: inherit;
+    background: linear-gradient(180deg, rgba(108, 11, 244, 0), #6C0BF4 22%, #6C0BF4 78%, rgba(108, 11, 244, 0)) left / 3px 100% no-repeat;
+  }
+  .kh .kp__look:first-child .kp__row { color: #1E1A2B; }
+  .kh .kp__look:last-child .kp__row { background-image: linear-gradient(180deg, rgba(201, 168, 255, 0), #C9A8FF 22%, #C9A8FF 78%, rgba(201, 168, 255, 0)); }
+  .kh .kp__look .kp__row + .kp__row { margin-top: clamp(14px, 1.4cqw, 26px); }
+  @container (min-width: 981px) { .kh .kp__look h2 { white-space: nowrap; font-size: clamp(18px, 1.9cqw, 38px); } }
+  @container (max-width: 980px) {
+    .kh .kp:not(.kp--top) { grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 4cqw, 32px); padding: clamp(24px, 5cqw, 48px) clamp(14px, 5cqw, 48px) clamp(44px, 7cqw, 64px); }
+    .kh .kp__look:first-child, .kh .kp__look:last-child { border-radius: 6px; }
+    .kh .kp__look:first-child { background: linear-gradient(160deg, #FFFFFF 0%, #F8F9F9 45%, #EEEAF8 100%); }
+    .kh .kp__look:last-child { background: radial-gradient(120% 90% at 55% 35%, #33224D 0%, #1C1030 45%, #0B0418 100%); }
+    .kh .kp__look h2 { text-wrap: balance; }
+  }
 </style>
 
 <style id="ss-edge">

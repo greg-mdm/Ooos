@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East Meets West | Slow Stream</title>
+<!-- Slow Stream "Watch" page: East Meets West, the uncut gem and the puffin
+     (Greg, 2026-12-04). Replaces the pasted-code Wix embed. The heading sits in
+     the light band beside the Toronto line; the two tidbits are tunnel arches
+     standing on the bottom edge of the dark band. Each arch shows its title;
+     hover, focus or a tap swaps in the backstory (the progressive reveal).
+     Hosted at ooos.ca/embeds/east-west.html: point a Wix Embed HTML element at
+     it with Website address. Desktop frame: 1270 wide, about 420 high. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  h1, h3, p { margin: 0; }
+
+  .east-west {
+    --panel-gutter: 12%;
+    color: #E8ECF4; background: #0F0222;
+    font-family: Poppins, "Century Gothic", Arial, sans-serif; font-weight: 500; overflow-wrap: break-word;
+  }
+
+  /* light band: the Toronto line on the left, the heading on the right */
+  .caption {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.2rem clamp(1.5rem, 3vw, 3rem);
+    min-block-size: 6rem; padding: 1.4rem var(--panel-gutter);
+    color: #241C34; background-color: #F2EFF7;
+    background-image: radial-gradient(ellipse at 30% 70%, #DFDAEF, transparent 65%), linear-gradient(105deg, #E7E2F5, #F8F7FA);
+    font-size: 1.375rem; font-weight: 400; line-height: 1.45;
+  }
+  .caption__head { text-align: right; color: #06021C; }
+  .caption__head h1 { font-size: 1.375rem; font-weight: 700; line-height: 1.12; letter-spacing: .012em; }
+  .caption__head .subtitle { margin-top: .35rem; font-size: 1.5rem; line-height: 1.4; color: #333333; }
+
+  /* dark band: two tunnel arches standing on its bottom edge */
+  .inner { padding: clamp(2rem, 3.4vw, 3.5rem) var(--panel-gutter) 0; }
+  .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4rem); row-gap: 0; justify-items: center; align-items: end; }
+
+  /* the arch: a wide rounded top, straight sides, a flat base. The title faces front;
+     the backstory takes its place on hover, focus or tap. Both share one cell, so the arch never jumps. */
+  .arch {
+    position: relative; display: grid; place-items: center; width: min(100%, 34rem); aspect-ratio: 1.7;
+    padding: 13% 11% 6%; border-radius: 50% 50% 0 0 / 66% 66% 0 0; text-align: center; color: #06021C;
+    cursor: pointer; outline: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+  }
+  .arch > h3, .arch > p { grid-area: 1 / 1; transition: opacity .28s ease, transform .38s cubic-bezier(.34, 1.56, .64, 1); }
+  .arch > h3 { font: 700 clamp(1.15rem, 1.7vw, 2rem) / 1.25 Poppins, sans-serif; text-wrap: balance; }
+  .arch > p { font: 400 clamp(1rem, 1.15vw, 1.3rem) / 1.5 Poppins, sans-serif; text-wrap: balance; opacity: 0; transform: scale(.82); }
+  .arch.is-open > h3, .arch:focus-visible > h3 { opacity: 0; transform: scale(1.35); }
+  .arch.is-open > p, .arch:focus-visible > p { opacity: 1; transform: none; }
+  @media (hover: hover) {
+    .arch:hover > h3 { opacity: 0; transform: scale(1.35); }
+    .arch:hover > p { opacity: 1; transform: none; }
+  }
+  .arch:focus-visible { outline: 3px solid #B79CFF; outline-offset: 4px; }
+
+  /* left: the puffin, soft lavender */
+  .arch--puffin { background:
+    radial-gradient(70% 60% at 50% 18%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #EEE9F6 0%, #E3DDEC 60%, #D8D0E6 100%); }
+  /* right: the gem, pale labradorite, blue-grey with its flash of blue and teal */
+  .arch--gem { background:
+    radial-gradient(60% 50% at 72% 34%, rgba(126, 178, 226, .38), rgba(126, 178, 226, 0) 70%),
+    radial-gradient(55% 45% at 26% 64%, rgba(118, 196, 190, .26), rgba(118, 196, 190, 0) 70%),
+    linear-gradient(180deg, #E4EAF1 0%, #D2DCE6 60%, #C3CFDC 100%); }
+
+  @media (max-width: 48rem) {
+    .east-west { --panel-gutter: clamp(1.25rem, 5vw, 2.5rem); }
+    .caption { grid-template-columns: 1fr; min-block-size: auto; font-size: 1.125rem; }
+    .caption__head { text-align: left; }
+    .caption__head .subtitle { font-size: 1.25rem; }
+    .inner { padding-top: 1.75rem; }
+    .paths { grid-template-columns: 1fr; }
+    .arch { aspect-ratio: 1.4; }
+    .arch > p { font-size: 1.0625rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arch > h3, .arch > p { transition: opacity .2s linear; transform: none !important; }
+  }
+  @media (forced-colors: active) {
+    .east-west, .caption { color: CanvasText; background: Canvas; }
+    .arch { border: 1px solid CanvasText; }
+  }
+</style>
+
+<style id="ss-edge">
+/* Strip-matched edges. On slowstream.ca this frame sits inside a full-width Wix strip coloured #0F0222.
+   The page ground is that exact colour, so the frame edge blends with the strip. (No side fade: Greg, 2026-12-04.) */
+:root { --ss-edge: #0F0222; }
+html { background-color: var(--ss-edge); }
+</style>
+</head>
+<body>
+  <main class="east-west" aria-labelledby="east-west-title">
+    <div class="caption">
+      <p class="caption__line">A moment shared together before a new journey to Toronto.</p>
+      <header class="caption__head">
+        <h1 id="east-west-title">EAST MEETS WEST</h1>
+        <p class="subtitle">Two mainlanders rest on the windowsill</p>
+      </header>
+    </div>
+    <div class="inner">
+      <div class="paths">
+        <div class="arch arch--puffin" tabindex="0"><h3>The puffin’s path</h3><p>Reproduced in China. Perched on a new continent and ready for its first home.</p></div>
+        <div class="arch arch--gem" tabindex="0"><h3>The uncut gem</h3><p>A lifelong resident of the Canadian Shield, formed in the Labrador Peninsula</p></div>
+      </div>
+    </div>
+  </main>
+
+<script>
+  /* tap or Enter opens an arch (hover and focus already do on desktop); one open at a time */
+  document.querySelectorAll(".arch").forEach(function (b, _, all) {
+    function set(el, on) { el.classList.toggle("is-open", on); }
+    function flip() { var on = !b.classList.contains("is-open"); all.forEach(function (o) { set(o, false); }); set(b, on); }
+    b.addEventListener("click", flip);
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+      if (e.key === "Escape") set(b, false);
+    });
+  });
+</script>
+</body>
+</html>
