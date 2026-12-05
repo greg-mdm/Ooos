@@ -55,6 +55,15 @@
     .gc__left img { object-position: 52% 64%; }
     .gc__photos { gap: 2px; }
   }
+  /* phones (Greg, 2026-12-05): one photo, the Mid-Atlantic Ridge gap (the moss crack), stacked under the heading panel
+     instead of two narrow strips behind it. The panel's lower edge still dissolves into the photo. */
+  @media (max-width: 600px) {
+    .gc { display: flex; flex-direction: column; }
+    .gc__panel { order: -1; position: relative; margin-bottom: -7cqw; }
+    .gc__photos { position: relative; inset: auto; flex: 1 1 auto; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .gc__photos .gc__left { display: none; }
+    .gc__right img { object-position: 50% 48%; }
+  }
 </style>
 
 <style id="ss-edge">
