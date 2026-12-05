@@ -104,7 +104,8 @@
   /* phone: Wix draws its mobile page on a 320 px canvas; this is drawn at the
      editor width (281) and the script zooms it to the real width */
   @media (max-width: 480px) {
-    .ack { gap: 14px 0; padding: 20px 16px 22px; }
+    .ack { gap: 14px 0; padding: 20px 16px 22px; align-content: center; }   /* keep the three rows together; a tall Wix frame no longer pulls them apart (Greg, 2026-12-05) */
+    .logo { justify-self: center; }
     .ack__sign { max-width: 220px; }
     .ack__eyebrow { font-size: .68rem; letter-spacing: .18em; }
     .ack__lead { font-size: 1.08rem; max-width: none; }
