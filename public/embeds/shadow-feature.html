@@ -35,8 +35,8 @@
   .print__tag { font-style: italic; font-size: .95rem; line-height: 1.4; color: #E8ECF4; }
   .print__artist { margin-left: auto; font-size: .98rem; font-weight: 500; color: #E8ECF4; white-space: nowrap; }
   @media (min-width: 821px) { .print__head { flex-wrap: nowrap; } .print__tag { min-width: 0; } }
-  /* desktop: the band becomes a capsule set in past the edge fade, so both sides of the frame stay light
-     and melt into the #F9FAFB strip behind it (no black bar cut off at the frame edge) */
+  /* desktop: the band becomes a capsule set in from the frame edges, so both sides of the frame stay light
+     and match the #F9FAFB strip behind it (no black bar cut off at the frame edge) */
   @media (min-width: 900px) {
     .print { background: #F9FAFB; }
     .print__head { margin: 8px clamp(30px, 3.6vw, 60px); padding: 9px clamp(22px, 2.2vw, 34px) 8px; border-radius: 999px;
@@ -98,15 +98,9 @@
 
 <style id="ss-edge">
 /* Strip-matched edges. On slowstream.ca this frame sits inside a full-width Wix strip coloured #F9FAFB.
-   The page ground and a short fade at both side edges end in that exact colour, so the frame's edge
-   disappears at any browser width or zoom (no staircase). Desktop only; phones fill the frame edge to edge. */
+   The page ground is that exact colour, so the frame edge blends with the strip. (No side fade: Greg, 2026-12-04.) */
 :root { --ss-edge: #F9FAFB; }
 html { background-color: var(--ss-edge); }
-@media (min-width: 900px) {
-  body::before, body::after { content: ""; position: fixed; top: 0; bottom: 0; width: clamp(24px, 3vw, 48px); pointer-events: none; z-index: 2147483000; }
-  body::before { left: 0; background: linear-gradient(90deg, var(--ss-edge), rgba(0, 0, 0, 0)); }
-  body::after { right: 0; background: linear-gradient(270deg, var(--ss-edge), rgba(0, 0, 0, 0)); }
-}
 </style>
 </head>
 <body>
