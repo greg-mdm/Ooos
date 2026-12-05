@@ -11,7 +11,8 @@
      reveal, the same pattern as east-west.html, in bubble form). The maple leaf and the violet
      award band sit on the right. Copy is Greg's, verbatim.
      Hosted at ooos.ca/embeds/whalepower.html: point a Wix Embed HTML element at
-     it with Website address. Desktop frame: 1270 wide, about 375 high; phones about 725 high at 372 wide. -->
+     it with Website address. Desktop frame: 1270 wide, about 375 high; phones about 725 high at 372 wide
+     for the stacked bubbles; a shorter phone frame (379 on the Watch page) gets them side by side. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
@@ -77,6 +78,16 @@
     .wp__leaf { width: 72px; }
     .wp__award p { font-size: 1rem; padding: 0 14px; }
   }
+  /* phones with a short Wix frame (about 379 high on the Watch page): the two bubbles side by side as circles,
+     the award a slim band along the bottom. The script adds .is-short when the frame is too short for the stack. */
+  .wp.is-short { grid-template-rows: 1fr auto; padding: 14px 0 0; }
+  .wp.is-short .wp__copy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 12px; }
+  .wp.is-short .bub { width: 100%; aspect-ratio: 1; padding: 13%; }
+  .wp.is-short .bub > h3 { font-size: 1rem; }
+  .wp.is-short .bub > p { font-size: .76rem; line-height: 1.36; }
+  .wp.is-short .wp__award { margin-top: 12px; min-height: 0; padding: 8px 0 8px 10px; }
+  .wp.is-short .wp__leaf { width: 46px; }
+  .wp.is-short .wp__award p { font-size: .84rem; line-height: 1.35; }
   @media (prefers-reduced-motion: reduce) {
     .bub, .bub:hover, .bub.is-open, .bub:focus-visible { animation: none; }
     .bub > h3, .bub > p { transition: opacity .2s linear; transform: none !important; }
@@ -107,6 +118,31 @@ html { background-color: var(--ss-edge); }
   </section>
 
 <script>
+  /* fit the Wix frame. Phones: a frame too short for the stacked bubbles (the API can't set the
+     phone height) gets the side-by-side layout; each bubble's text steps down until it sits inside
+     the circle; if the whole row is still taller than the frame, it shrinks to fit. */
+  (function () {
+    var wp = document.querySelector(".wp");
+    function fit() {
+      var root = document.documentElement;
+      var w = root.clientWidth, h = root.clientHeight;
+      document.body.style.zoom = "";
+      wp.classList.toggle("is-short", w <= 767 && h < 600);
+      document.querySelectorAll(".bub > p").forEach(function (p) {
+        p.style.fontSize = "";
+        if (!wp.classList.contains("is-short")) return;
+        var room = p.parentElement.clientHeight * 0.72, size = parseFloat(getComputedStyle(p).fontSize);
+        while (p.scrollHeight > room && size > 9) { size -= 0.5; p.style.fontSize = size + "px"; }
+      });
+      var need = root.scrollHeight;
+      if (need > h + 1) document.body.style.zoom = String(h / need);
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+
   /* tap or Enter pops a bubble open (hover and focus already do on desktop); one open at a time */
   document.querySelectorAll(".bub").forEach(function (b, _, all) {
     function set(el, on) { el.classList.toggle("is-open", on); }

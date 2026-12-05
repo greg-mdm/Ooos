@@ -11,7 +11,9 @@
      and the text follows. Images load from ooos.ca.
      Hosted at ooos.ca/embeds/shadow-feature.html: point a Wix Embed HTML
      element at it with Website address. Desktop frame: 1270 wide, about 560
-     high. Phones: about 760 high. -->
+     high. Phones: about 760 high for the full layout; any shorter frame gets
+     the compact one (photo left, title, price and button right). -->
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Raleway:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
@@ -70,6 +72,20 @@
     .cta { width: 100%; text-align: center; }
     .buy { width: 100%; }
   }
+  /* phones with a short Wix frame (about 255 high on the Watch page): photo on the left, the essentials on the right.
+     The script adds .is-short when the frame is too short for the full phone layout. */
+  .feature.is-short { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+  .feature.is-short .feature__photo { aspect-ratio: auto; min-height: 0; }
+  .feature.is-short .feature__photo img { object-position: 38% 55%; }
+  .feature.is-short .feature__text { gap: 8px; padding: 12px 14px; }
+  .feature.is-short .series, .feature.is-short .desc, .feature.is-short .size { display: none; }
+  .feature.is-short .head, .feature.is-short .about { gap: 2px; }
+  .feature.is-short .flag { font-size: .6rem; padding: 4px 9px; letter-spacing: .02em; }
+  .feature.is-short .title { font-size: 1.3rem; }
+  .feature.is-short .artist { font-size: .78rem; }
+  .feature.is-short .name { font-size: .92rem; }
+  .feature.is-short .price { font-size: 1.3rem; }
+  .feature.is-short .cta { width: auto; margin-top: 4px; padding: 9px 14px; font-size: .78rem; }
   @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
 </style>
 
@@ -116,14 +132,24 @@ html { background-color: var(--ss-edge); }
      canvas, phones on a 372 px one), so the embed keeps its editor shape on
      every screen: drawn at the editor width and zoomed by the same factor.
      If the Wix box is taller than the content, the section stretches so the
-     photo still reaches the bottom edge. */
+     photo still reaches the bottom edge. If it is shorter (Wix won't let the
+     phone frame be set by its API), the compact layout goes on, and as a last
+     step everything shrinks to fit so nothing is cut off. */
   (function () {
     var feature = document.querySelector(".feature");
     function fit() {
       var root = document.documentElement;
       var w = root.clientWidth, h = root.clientHeight;
       var z = w <= 480 ? w / 372 : (w >= 1000 ? w / 1270 : 1);
+      feature.classList.toggle("is-short", w <= 820 && h / z < 560);
       document.body.style.zoom = String(z);
+      feature.style.minHeight = "";
+      for (var i = 0; i < 3; i++) {
+        var need = feature.getBoundingClientRect().height;
+        if (need <= h + 1) break;
+        z = z * h / need;
+        document.body.style.zoom = String(z);
+      }
       feature.style.minHeight = (h / z) + "px";
     }
     fit();

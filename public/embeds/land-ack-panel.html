@@ -179,6 +179,14 @@ html { background-color: var(--ss-edge); }
       var w = root.clientWidth, h = root.clientHeight;
       var z = w <= 480 ? w / 372 : (w >= 1000 ? w / 1270 : 1);
       document.body.style.zoom = String(z);
+      /* a Wix frame shorter than the content (phones: the API can't set it) shrinks the panel to fit instead of cutting it off */
+      panel.style.minHeight = "";
+      for (var i = 0; i < 3; i++) {
+        var need = panel.getBoundingClientRect().height;
+        if (need <= h + 1) break;
+        z = z * h / need;
+        document.body.style.zoom = String(z);
+      }
       panel.style.minHeight = (h / z) + "px";
     }
     fit();
