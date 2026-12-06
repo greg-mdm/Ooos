@@ -53,6 +53,34 @@
   .note--pee { right: calc(11.75% + 28px); top: calc(32% - 30px); }
   .note--pee::before { right: -5px; }
 
+  /* Poo Poo Point's note carries the photo, so it opens upward from the pin, over the scene */
+  .note--poo { top: auto; bottom: calc(47.2% - 30px); }
+  .note--poo::before { top: auto; bottom: 18px; }
+  .note__photo { width: calc(100% + 36px); max-width: none; height: 150px; margin: -14px -18px 12px; object-fit: cover; border-radius: 16px 16px 0 0; }
+  .note__more { display: block; margin-top: 8px; font-size: .78rem; color: #C9C3E6; }
+
+  /* Poo Poo Point enlarged: a card over the whole panel on a Darkest Indigo veil */
+  .trail { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 28px;
+    background: rgba(6, 2, 28, .62); animation: trail-in .22s ease; }
+  .trail[hidden] { display: none; }
+  .trail__card { position: relative; width: min(100%, 980px); max-height: 100%; overflow: auto; border-radius: 20px;
+    background: #06021C; color: #F3EEE2; box-shadow: 0 30px 60px -20px rgba(6, 2, 28, .8); }
+  .trail__fig { position: relative; margin: 0; }
+  .trail__fig img { width: 100%; height: 420px; object-fit: cover; }
+  .trail__fig figcaption { position: absolute; right: 0; bottom: 0; padding: 6px 12px; border-top-left-radius: 12px;
+    background: rgba(6, 2, 28, .78); color: #F3EEE2; font-size: .76rem; }
+  .trail__text { padding: 18px 26px 22px; }
+  .trail__text h3 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 700; color: #FFFFFF; }
+  .trail__text p { max-width: 62ch; margin: 0; font-size: .95rem; line-height: 1.55; text-wrap: balance; }
+  .trail__links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .trail__links a { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(243, 238, 226, .45);
+    color: #F3EEE2; font-size: .86rem; font-weight: 600; text-decoration: none; transition: background .18s, color .18s; }
+  .trail__links a:hover, .trail__links a:focus-visible { background: #F3EEE2; color: #06021C; outline: none; }
+  .trail__close { position: absolute; top: 12px; right: 12px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%;
+    background: rgba(6, 2, 28, .78); color: #FFFFFF; font: 400 1.6rem/1 Poppins, sans-serif; cursor: pointer; }
+  .trail__close:focus-visible { outline: 3px solid #F3EEE2; outline-offset: 2px; }
+  @keyframes trail-in { from { opacity: 0; } to { opacity: 1; } }
+
   .pin:hover + .note, .pin:focus-visible + .note, .pin[aria-expanded="true"] + .note { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease, visibility 0s; }
 
   /* phones: the views built for 372 px (hidden on desktop) */
@@ -82,6 +110,14 @@
     .map--phone .pin--poo { left: 20.78%; top: 50.94%; }
     .map--phone .pin--poo::before { border-color: rgba(10, 49, 97, .8); }
     .map--phone .pin--pee { left: 86.89%; top: 51.6%; }
+    /* the enlarged Poo Poo Point card fills the phone panel */
+    .trail { padding: 12px; }
+    .trail__fig img { height: auto; aspect-ratio: 4 / 3; }
+    .trail__text { padding: 14px 16px 18px; }
+    .trail__text h3 { font-size: 1rem; }
+    .trail__text p { font-size: .88rem; }
+    .trail__links { flex-direction: column; gap: 8px; }
+    .trail__links a { display: block; text-align: center; }
   }
 
   @media (prefers-reduced-motion: reduce) { .pin::before { animation: none; } .note { transition: none; } }
@@ -110,15 +146,17 @@ html { background-color: var(--ss-edge); }
         <div class="map__inner">
           <img src="https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp" srcset="https://ooos.ca/assets/slowstream/poo-pee-map-1000.webp 1000w, https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp 2000w" sizes="100vw"
                width="2000" height="471" alt="Map of Canada marking Poo Poo Point near Vancouver, British Columbia, and Pee Pee Island near St. John's, Newfoundland and Labrador." loading="lazy" decoding="async">
-          <button class="pin pin--poo" type="button" aria-expanded="false" aria-controls="note-poo" aria-label="Poo Poo Point"></button>
+          <button class="pin pin--poo" type="button" aria-haspopup="dialog" aria-controls="trail" aria-describedby="note-poo" aria-label="Poo Poo Point: enlarge the paragliding photo"></button>
           <div class="note note--poo" id="note-poo" role="note">
+            <img class="note__photo" src="https://www.wta.org/site_images/hikes/poopoopointwta.jpg-1/@@images/72a8f07a-2694-44bb-9ade-f196c9e02561.jpeg" alt="" loading="lazy" decoding="async">
             <h3>Pacific Northwest</h3>
-            <p>Poo Poo Point&rsquo;s north paragliding launch is on Tiger Mountain in Washington State, 212 km south-southeast of Vancouver City Hall in a straight line.</p>
+            <p>Poo Poo Point sits approximately 212 km from Vancouver City Hall. Pictured: A perfect paragliding launch from Tiger Mountain in Washington State.</p>
+            <span class="note__more">Select the marker to enlarge the photo</span>
           </div>
           <button class="pin pin--pee" type="button" aria-expanded="false" aria-controls="note-pee" aria-label="Pee Pee Island"></button>
           <div class="note note--pee" id="note-pee" role="note">
             <h3>Avalon Peninsula</h3>
-            <p>Pee Pee Island sits 43 km south of St. John&rsquo;s Harbour in a straight line.</p>
+            <p>Pee Pee Island stands 43 km south of St. John&rsquo;s Harbour in a straight line.</p>
           </div>
         </div>
       </div>
@@ -135,16 +173,34 @@ html { background-color: var(--ss-edge); }
           <!-- phone map: zoomed out on the globe; Canadian points red, the one U.S. point (Poo Poo Point) blue -->
           <img src="https://ooos.ca/assets/slowstream/poo-pee-map-phone-1200.webp" srcset="https://ooos.ca/assets/slowstream/poo-pee-map-phone-744.webp 744w, https://ooos.ca/assets/slowstream/poo-pee-map-phone-1200.webp 1200w" sizes="100vw"
                width="1200" height="1000" alt="Globe view of North America marking Vancouver, British Columbia, and Poo Poo Point in Washington State, and St. John’s and Pee Pee Island in Newfoundland and Labrador." loading="lazy" decoding="async">
-          <button class="pin pin--poo" type="button" aria-expanded="false" aria-controls="pnote-poo" aria-label="Poo Poo Point"></button>
-          <div class="note" id="pnote-poo" role="note">
-            <h3>Pacific Northwest</h3>
-            <p>Poo Poo Point&rsquo;s north paragliding launch is on Tiger Mountain in Washington State, 212 km south-southeast of Vancouver City Hall in a straight line.</p>
-          </div>
+          <button class="pin pin--poo" type="button" aria-haspopup="dialog" aria-controls="trail" aria-label="Poo Poo Point: enlarge the paragliding photo"></button>
           <button class="pin pin--pee" type="button" aria-expanded="false" aria-controls="pnote-pee" aria-label="Pee Pee Island"></button>
           <div class="note" id="pnote-pee" role="note">
             <h3>Avalon Peninsula</h3>
-            <p>Pee Pee Island sits 43 km south of St. John&rsquo;s Harbour in a straight line.</p>
+            <p>Pee Pee Island stands 43 km south of St. John&rsquo;s Harbour in a straight line.</p>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Poo Poo Point, enlarged: selecting either Poo Poo Point marker opens it. The WTA trail guide,
+         the Issaquah trails map and the trip reports sit directly beneath the photo. -->
+    <div class="trail" id="trail" role="dialog" aria-modal="true" aria-labelledby="trail-title" hidden>
+      <div class="trail__card">
+        <button class="trail__close" type="button" aria-label="Close">&times;</button>
+        <figure class="trail__fig">
+          <img src="https://www.wta.org/site_images/hikes/poopoopointwta.jpg-1/@@images/72a8f07a-2694-44bb-9ade-f196c9e02561.jpeg"
+               alt="A paraglider over the valley from the grassy launch at Poo Poo Point on Tiger Mountain, Washington State, with people waiting on the slope below" decoding="async">
+          <figcaption>Photo by Quantum Guru, Washington Trails Association</figcaption>
+        </figure>
+        <div class="trail__text">
+          <h3 id="trail-title">Pacific Northwest</h3>
+          <p>Poo Poo Point sits approximately 212 km from Vancouver City Hall. Pictured: A perfect paragliding launch from Tiger Mountain in Washington State.</p>
+          <ul class="trail__links">
+            <li><a href="https://www.wta.org/go-hiking/hikes/poo-poo-point" target="_blank" rel="noopener">Washington Trails Association trail guide</a></li>
+            <li><a href="https://www.issaquahwa.gov/DocumentCenter/View/4478/Issaquah-Trails-Map---Standard-PDF?bidId=" target="_blank" rel="noopener">Issaquah trails map</a></li>
+            <li><a href="https://www.wta.org/go-hiking/hikes/poo-poo-point#trip-report-listing-header" target="_blank" rel="noopener">Trip reports</a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -153,9 +209,29 @@ html { background-color: var(--ss-edge); }
 <script>
   (function () {
     /* tap or Enter opens a note (hover and focus already do); one at a time; Escape or a tap elsewhere closes */
-    var pins = document.querySelectorAll(".pin");
+    var pins = document.querySelectorAll(".pin:not(.pin--poo)");
     function closeAll(except) { pins.forEach(function (p) { if (p !== except) p.setAttribute("aria-expanded", "false"); }); }
-        pins.forEach(function (pin) {
+
+    /* Poo Poo Point: either marker opens the enlarged photo; Escape, the close button or the veil closes it */
+    var trail = document.getElementById("trail"), card = trail.querySelector(".trail__card"), closeBtn = trail.querySelector(".trail__close"), opener = null;
+    function openTrail(pin) { closeAll(null); opener = pin; trail.hidden = false; closeBtn.focus(); }
+    function closeTrail() { trail.hidden = true; if (opener) { opener.blur(); opener = null; } }
+    document.querySelectorAll(".pin--poo").forEach(function (pin) {
+      pin.addEventListener("click", function (e) { e.stopPropagation(); openTrail(pin); });
+    });
+    closeBtn.addEventListener("click", function (e) { e.stopPropagation(); closeTrail(); });
+    trail.addEventListener("click", function (e) { e.stopPropagation(); if (!card.contains(e.target)) closeTrail(); });
+    document.addEventListener("keydown", function (e) {
+      if (trail.hidden) return;
+      if (e.key === "Escape") closeTrail();
+      if (e.key === "Tab") { /* keep focus inside the card */
+        var f = card.querySelectorAll("button, a"), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    pins.forEach(function (pin) {
       pin.addEventListener("click", function (e) {
         e.stopPropagation();
         var open = pin.getAttribute("aria-expanded") !== "true";
