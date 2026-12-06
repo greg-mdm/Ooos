@@ -9,9 +9,9 @@
      then the map of Canada. Hover, focus or tap a red pin for its note. Copy is
      Greg's, verbatim. Sits above the clown section.
      Hosted at ooos.ca/embeds/nature-calls.html: point a Wix Embed HTML element at
-     it with Website address. Desktop frame: 1270 wide, about 650 high.
-     Phones: the scene splits into the chat, then the clipping, then the two map
-     corners, about 1045 high at 372 wide; a shorter frame shrinks it to fit. -->
+     it with Website address. Desktop frame: 1270 wide, about 685 high.
+     Phones: the chat, then the clipping, then the whole map in its frame; a
+     shorter frame shrinks it to fit (height in the file header once the phone map is in). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -26,9 +26,8 @@
   /* the scene: chat on the left, the clipping on the right; its ground already runs edge to edge */
   .scene img { width: 100%; height: auto; }
 
-  /* the map, faded in under the scene so there is no seam */
-  .map { position: relative; margin-top: -26px;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 46px); mask-image: linear-gradient(180deg, transparent 0, #000 46px); }
+  /* the map, whole, in a navy frame: Darkest Indigo #06021C, the same blue as the notes (Greg, 2026-12-05) */
+  .map { position: relative; border: 8px solid #06021C; background: #06021C; }
   .map__inner { position: relative; }
   .map__inner > img { width: 100%; height: auto; }
 
@@ -71,18 +70,15 @@
     /* the clipping: x 1054 to 1999 */
     .crop--clip { aspect-ratio: 945 / 787; margin-top: -8px; }
     .crop--clip .crop__inner { left: calc(-1054 / 945 * 100%); width: calc(1999 / 945 * 100%); }
-    /* the map corners, 460 x 300 each of the 2000 x 471 map */
-    .crop--west, .crop--east { aspect-ratio: 460 / 300; }
-    .crop--west { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30px); mask-image: linear-gradient(180deg, transparent 0, #000 30px); margin-top: -14px; }
-    /* each corner is cropped so its note opens clear of the pin and its label:
-       west (Poo Poo Point low in the crop, note across the top), east (Pee Pee Island high, note along the bottom) */
-    .crop--west .crop__inner { left: calc(-100 / 460 * 100%); top: calc(-40 / 300 * 100%); width: calc(2000 / 460 * 100%); }
-    .crop--east .crop__inner { left: calc(-1500 / 460 * 100%); top: calc(-70 / 300 * 100%); width: calc(2000 / 460 * 100%); }
-    .crop .note { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 11px 14px 12px; }
-    .crop .note::before { content: none; }
-    .crop .note h3 { font-size: .9rem; }
-    .crop .note p { font-size: .82rem; line-height: 1.45; }
-    .crop--west .note { top: 10px; bottom: auto; }
+    /* the map stays whole, in its navy frame. Until the zoomed-out phone map arrives it is the desktop map,
+       full width; swap the src and the two pin positions below when it does. */
+    .map--phone { border-width: 5px; }
+    /* the note opens as a card just above the map, over the clipping, so it never hides a pin */
+    .map--phone .note { left: 0; right: 0; top: auto; bottom: calc(100% + 10px); width: auto; padding: 11px 14px 12px; }
+    .map--phone .note::before { content: none; }
+    .map--phone .note h3 { font-size: .9rem; }
+    .map--phone .note p { font-size: .82rem; line-height: 1.45; }
+    .map--phone .pin { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
   }
 
   @media (prefers-reduced-motion: reduce) { .pin::before { animation: none; } .note { transition: none; } }
@@ -131,24 +127,21 @@ html { background-color: var(--ss-edge); }
            alt="Nature calls: a text chat. Hello, it's me…I'm at Pee Pee Island. Wondering about Poo Poo Point? How far would it be?"></div></div>
       <div class="crop crop--clip"><div class="crop__inner"><img src="https://ooos.ca/assets/slowstream/nature-calls-scene-1999.webp" width="1999" height="787"
            alt="A newspaper clipping, Geography answers: Poo Poo Point is about 5,045 km from Pee Pee Island."></div></div>
-      <div class="crop crop--west">
-        <div class="crop__inner">
-          <img src="https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp" width="2000" height="471" alt="Map: Poo Poo Point, south of Vancouver, British Columbia." loading="lazy" decoding="async">
+      <div class="map map--phone">
+        <div class="map__inner">
+          <!-- phone map: swap in the zoomed-out version here (and its pin positions in the CSS) when it arrives -->
+          <img src="https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp" srcset="https://ooos.ca/assets/slowstream/poo-pee-map-1000.webp 1000w, https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp 2000w" sizes="100vw"
+               width="2000" height="471" alt="Map of Canada marking Poo Poo Point near Vancouver, British Columbia, and Pee Pee Island near St. John’s, Newfoundland and Labrador." loading="lazy" decoding="async">
           <button class="pin pin--poo" type="button" aria-expanded="false" aria-controls="pnote-poo" aria-label="Poo Poo Point"></button>
-        </div>
-        <div class="note" id="pnote-poo" role="note">
-          <h3>Pacific Northwest</h3>
-          <p>Poo Poo Point&rsquo;s north paragliding launch is on Tiger Mountain in Washington State, 212 km south-southeast of Vancouver City Hall in a straight line.</p>
-        </div>
-      </div>
-      <div class="crop crop--east">
-        <div class="crop__inner">
-          <img src="https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp" width="2000" height="471" alt="Map: Pee Pee Island, south of St. John's, Newfoundland and Labrador." loading="lazy" decoding="async">
+          <div class="note" id="pnote-poo" role="note">
+            <h3>Pacific Northwest</h3>
+            <p>Poo Poo Point&rsquo;s north paragliding launch is on Tiger Mountain in Washington State, 212 km south-southeast of Vancouver City Hall in a straight line.</p>
+          </div>
           <button class="pin pin--pee" type="button" aria-expanded="false" aria-controls="pnote-pee" aria-label="Pee Pee Island"></button>
-        </div>
-        <div class="note" id="pnote-pee" role="note">
-          <h3>Avalon Peninsula</h3>
-          <p>Pee Pee Island sits 43 km south of St. John&rsquo;s Harbour in a straight line.</p>
+          <div class="note" id="pnote-pee" role="note">
+            <h3>Avalon Peninsula</h3>
+            <p>Pee Pee Island sits 43 km south of St. John&rsquo;s Harbour in a straight line.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -159,8 +152,7 @@ html { background-color: var(--ss-edge); }
     /* tap or Enter opens a note (hover and focus already do); one at a time; Escape or a tap elsewhere closes */
     var pins = document.querySelectorAll(".pin");
     function closeAll(except) { pins.forEach(function (p) { if (p !== except) p.setAttribute("aria-expanded", "false"); }); }
-    function noteOf(pin) { return document.getElementById(pin.getAttribute("aria-controls")); }
-    pins.forEach(function (pin) {
+        pins.forEach(function (pin) {
       pin.addEventListener("click", function (e) {
         e.stopPropagation();
         var open = pin.getAttribute("aria-expanded") !== "true";
@@ -169,15 +161,6 @@ html { background-color: var(--ss-edge); }
       pin.addEventListener("keydown", function (e) { if (e.key === "Escape") { pin.setAttribute("aria-expanded", "false"); pin.blur(); } });
     });
     document.addEventListener("click", function () { closeAll(null); });
-
-    /* phones: the note sits outside the crop's moving layer, so show it from the pin's state */
-    var mo = new MutationObserver(function () {
-      document.querySelectorAll(".crop .pin").forEach(function (p) {
-        var n = noteOf(p), on = p.getAttribute("aria-expanded") === "true" || p.matches(":focus-visible");
-        n.style.opacity = on ? "1" : ""; n.style.visibility = on ? "visible" : ""; n.style.transform = on ? "none" : "";
-      });
-    });
-    pins.forEach(function (p) { mo.observe(p, { attributes: true, attributeFilter: ["aria-expanded"] }); });
 
     /* Wix scales every element with the window (desktop drawn on a ~1270 px canvas, phones on 372).
        Drawn at that width and zoomed by the same factor; a frame shorter than the content shrinks it to fit. */
