@@ -11,7 +11,7 @@
      Hosted at ooos.ca/embeds/nature-calls.html: point a Wix Embed HTML element at
      it with Website address. Desktop frame: 1270 wide, about 685 high.
      Phones: the chat, then the clipping, then the whole map in its frame; a
-     shorter frame shrinks it to fit (height in the file header once the phone map is in). -->
+     shorter frame shrinks it to fit. Phone frame: 372 wide, about 892 high. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -70,8 +70,7 @@
     /* the clipping: x 1054 to 1999 */
     .crop--clip { aspect-ratio: 945 / 787; margin-top: -8px; }
     .crop--clip .crop__inner { left: calc(-1054 / 945 * 100%); width: calc(1999 / 945 * 100%); }
-    /* the map stays whole, in its navy frame. Until the zoomed-out phone map arrives it is the desktop map,
-       full width; swap the src and the two pin positions below when it does. */
+    /* the map stays whole, in its navy frame: the zoomed-out globe map drawn for phones */
     .map--phone { border-width: 5px; }
     /* the note opens as a card just above the map, over the clipping, so it never hides a pin */
     .map--phone .note { left: 0; right: 0; top: auto; bottom: calc(100% + 10px); width: auto; padding: 11px 14px 12px; }
@@ -79,6 +78,10 @@
     .map--phone .note h3 { font-size: .9rem; }
     .map--phone .note p { font-size: .82rem; line-height: 1.45; }
     .map--phone .pin { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+    /* the dots on the phone map (poo-pee-map-phone, 1200 x 1000): Poo Poo Point is the blue U.S. dot */
+    .map--phone .pin--poo { left: 20.78%; top: 50.94%; }
+    .map--phone .pin--poo::before { border-color: rgba(10, 49, 97, .8); }
+    .map--phone .pin--pee { left: 86.89%; top: 51.6%; }
   }
 
   @media (prefers-reduced-motion: reduce) { .pin::before { animation: none; } .note { transition: none; } }
@@ -129,9 +132,9 @@ html { background-color: var(--ss-edge); }
            alt="A newspaper clipping, Geography answers: Poo Poo Point is about 5,045 km from Pee Pee Island."></div></div>
       <div class="map map--phone">
         <div class="map__inner">
-          <!-- phone map: swap in the zoomed-out version here (and its pin positions in the CSS) when it arrives -->
-          <img src="https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp" srcset="https://ooos.ca/assets/slowstream/poo-pee-map-1000.webp 1000w, https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp 2000w" sizes="100vw"
-               width="2000" height="471" alt="Map of Canada marking Poo Poo Point near Vancouver, British Columbia, and Pee Pee Island near St. John’s, Newfoundland and Labrador." loading="lazy" decoding="async">
+          <!-- phone map: zoomed out on the globe; Canadian points red, the one U.S. point (Poo Poo Point) blue -->
+          <img src="https://ooos.ca/assets/slowstream/poo-pee-map-phone-1200.webp" srcset="https://ooos.ca/assets/slowstream/poo-pee-map-phone-744.webp 744w, https://ooos.ca/assets/slowstream/poo-pee-map-phone-1200.webp 1200w" sizes="100vw"
+               width="1200" height="1000" alt="Globe view of North America marking Vancouver, British Columbia, and Poo Poo Point in Washington State, and St. John’s and Pee Pee Island in Newfoundland and Labrador." loading="lazy" decoding="async">
           <button class="pin pin--poo" type="button" aria-expanded="false" aria-controls="pnote-poo" aria-label="Poo Poo Point"></button>
           <div class="note" id="pnote-poo" role="note">
             <h3>Pacific Northwest</h3>
