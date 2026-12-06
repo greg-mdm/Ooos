@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature calls. Geography answers. | Slow Stream</title>
+<!-- Slow Stream "Watch" page: Nature calls / Geography answers (Greg, 2026-12-05).
+     The chat-and-clipping scene (its edges extended so it runs the full frame),
+     then the map of Canada. Hover, focus or tap a red pin for its note. Copy is
+     Greg's, verbatim. Sits above the clown section.
+     Hosted at ooos.ca/embeds/nature-calls.html: point a Wix Embed HTML element at
+     it with Website address. Desktop frame: 1270 wide, about 650 high.
+     Phones: the scene splits into the chat, then the clipping, then the two map
+     corners, about 1045 high at 372 wide; a shorter frame shrinks it to fit. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { color: #06021C; font-family: Poppins, "Century Gothic", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; }
+
+  .nc { position: relative; overflow: hidden; background: linear-gradient(180deg, #EDE3D8 0%, #F3EEE2 100%); }
+
+  /* the scene: chat on the left, the clipping on the right; its ground already runs edge to edge */
+  .scene img { width: 100%; height: auto; }
+
+  /* the map, faded in under the scene so there is no seam */
+  .map { position: relative; margin-top: -26px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 46px); mask-image: linear-gradient(180deg, transparent 0, #000 46px); }
+  .map__inner { position: relative; }
+  .map__inner > img { width: 100%; height: auto; }
+
+  /* a pin: an invisible button over the printed red dot, with a soft pulse so it reads as tappable */
+  .pin { position: absolute; z-index: 2; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border: 0; border-radius: 50%;
+    background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pin::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 2px solid rgba(155, 35, 64, .75); animation: pin-pulse 2.4s ease-out infinite; }
+  .pin:focus-visible { outline: 3px solid #06021C; outline-offset: 2px; }
+  @keyframes pin-pulse { 0% { transform: scale(.6); opacity: .9; } 80%, 100% { transform: scale(1.9); opacity: 0; } }
+
+  .pin--poo { left: 11.65%; top: 52.8%; }
+  .pin--pee { left: 88.25%; top: 32%; }
+
+  /* the note: dark ink on the pale map, opening beside its pin */
+  .note { position: absolute; z-index: 3; width: 300px; padding: 14px 18px 15px; border-radius: 16px;
+    background: #06021C; color: #F3EEE2; box-shadow: 0 16px 34px -14px rgba(6, 2, 28, .55);
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease, visibility 0s .2s; pointer-events: none; }
+  .note h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 700; letter-spacing: .02em; color: #FFFFFF; }
+  .note p { margin: 0; font-size: .9rem; line-height: 1.5; text-wrap: balance; }
+  .note::before { content: ""; position: absolute; top: 18px; width: 12px; height: 12px; background: #06021C; transform: rotate(45deg); }
+  .note--poo { left: calc(11.65% + 28px); top: calc(52.8% - 30px); }
+  .note--poo::before { left: -5px; }
+  .note--pee { right: calc(11.75% + 28px); top: calc(32% - 30px); }
+  .note--pee::before { right: -5px; }
+
+  .pin:hover + .note, .pin:focus-visible + .note, .pin[aria-expanded="true"] + .note { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease, visibility 0s; }
+
+  /* phones: the views built for 372 px (hidden on desktop) */
+  .phone { display: none; }
+  .crop { position: relative; overflow: hidden; }
+  .crop > .crop__inner { position: absolute; top: 0; }
+  .crop > .crop__inner > img { width: 100%; height: auto; }
+
+  @media (max-width: 480px) {
+    .desk { display: none; }
+    .phone { display: block; }
+    /* the chat: x 0 to 1050 of the 1999 px scene */
+    .crop--chat { aspect-ratio: 1050 / 787; }
+    .crop--chat .crop__inner { left: 0; width: calc(1999 / 1050 * 100%); }
+    /* the clipping: x 1054 to 1999 */
+    .crop--clip { aspect-ratio: 945 / 787; margin-top: -8px; }
+    .crop--clip .crop__inner { left: calc(-1054 / 945 * 100%); width: calc(1999 / 945 * 100%); }
+    /* the map corners, 460 x 300 each of the 2000 x 471 map */
+    .crop--west, .crop--east { aspect-ratio: 460 / 300; }
+    .crop--west { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30px); mask-image: linear-gradient(180deg, transparent 0, #000 30px); margin-top: -14px; }
+    /* each corner is cropped so its note opens clear of the pin and its label:
+       west (Poo Poo Point low in the crop, note across the top), east (Pee Pee Island high, note along the bottom) */
+    .crop--west .crop__inner { left: calc(-100 / 460 * 100%); top: calc(-40 / 300 * 100%); width: calc(2000 / 460 * 100%); }
+    .crop--east .crop__inner { left: calc(-1500 / 460 * 100%); top: calc(-70 / 300 * 100%); width: calc(2000 / 460 * 100%); }
+    .crop .note { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 11px 14px 12px; }
+    .crop .note::before { content: none; }
+    .crop .note h3 { font-size: .9rem; }
+    .crop .note p { font-size: .82rem; line-height: 1.45; }
+    .crop--west .note { top: 10px; bottom: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .pin::before { animation: none; } .note { transition: none; } }
+  @media (forced-colors: active) { .note { border: 1px solid CanvasText; } .pin::before { border-color: CanvasText; } }
+</style>
+
+<style id="ss-edge">
+/* Strip-matched edges: the frame's own ground is the map's paper tone, so any extra height blends. (No side fade: Greg, 2026-12-04.) */
+:root { --ss-edge: #F3EEE2; }
+html { background-color: var(--ss-edge); }
+</style>
+</head>
+<body>
+  <section class="nc" aria-label="Nature calls. Geography answers.">
+
+    <!-- desktop -->
+    <div class="desk">
+      <div class="scene">
+        <picture>
+          <source type="image/webp" srcset="https://ooos.ca/assets/slowstream/nature-calls-scene-1336.webp 1336w, https://ooos.ca/assets/slowstream/nature-calls-scene-2672.webp 2673w" sizes="100vw">
+          <img src="https://ooos.ca/assets/slowstream/nature-calls-scene-2672.jpg" width="2673" height="787"
+               alt="Nature calls: a text chat. Hello, it's me…I'm at Pee Pee Island. Wondering about Poo Poo Point? How far would it be? Beside it, a newspaper clipping, Geography answers: Poo Poo Point is about 5,045 km from Pee Pee Island.">
+        </picture>
+      </div>
+      <div class="map">
+        <div class="map__inner">
+          <img src="https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp" srcset="https://ooos.ca/assets/slowstream/poo-pee-map-1000.webp 1000w, https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp 2000w" sizes="100vw"
+               width="2000" height="471" alt="Map of Canada marking Poo Poo Point near Vancouver, British Columbia, and Pee Pee Island near St. John's, Newfoundland and Labrador." loading="lazy" decoding="async">
+          <button class="pin pin--poo" type="button" aria-expanded="false" aria-controls="note-poo" aria-label="Poo Poo Point"></button>
+          <div class="note note--poo" id="note-poo" role="note">
+            <h3>Pacific Northwest</h3>
+            <p>Poo Poo Point&rsquo;s north paragliding launch is on Tiger Mountain in Washington State, 212 km south-southeast of Vancouver City Hall in a straight line.</p>
+          </div>
+          <button class="pin pin--pee" type="button" aria-expanded="false" aria-controls="note-pee" aria-label="Pee Pee Island"></button>
+          <div class="note note--pee" id="note-pee" role="note">
+            <h3>Avalon Peninsula</h3>
+            <p>Pee Pee Island sits 43 km south of St. John&rsquo;s Harbour in a straight line.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- phones -->
+    <div class="phone">
+      <div class="crop crop--chat"><div class="crop__inner"><img src="https://ooos.ca/assets/slowstream/nature-calls-scene-1999.webp" width="1999" height="787"
+           alt="Nature calls: a text chat. Hello, it's me…I'm at Pee Pee Island. Wondering about Poo Poo Point? How far would it be?"></div></div>
+      <div class="crop crop--clip"><div class="crop__inner"><img src="https://ooos.ca/assets/slowstream/nature-calls-scene-1999.webp" width="1999" height="787"
+           alt="A newspaper clipping, Geography answers: Poo Poo Point is about 5,045 km from Pee Pee Island."></div></div>
+      <div class="crop crop--west">
+        <div class="crop__inner">
+          <img src="https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp" width="2000" height="471" alt="Map: Poo Poo Point, south of Vancouver, British Columbia." loading="lazy" decoding="async">
+          <button class="pin pin--poo" type="button" aria-expanded="false" aria-controls="pnote-poo" aria-label="Poo Poo Point"></button>
+        </div>
+        <div class="note" id="pnote-poo" role="note">
+          <h3>Pacific Northwest</h3>
+          <p>Poo Poo Point&rsquo;s north paragliding launch is on Tiger Mountain in Washington State, 212 km south-southeast of Vancouver City Hall in a straight line.</p>
+        </div>
+      </div>
+      <div class="crop crop--east">
+        <div class="crop__inner">
+          <img src="https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp" width="2000" height="471" alt="Map: Pee Pee Island, south of St. John's, Newfoundland and Labrador." loading="lazy" decoding="async">
+          <button class="pin pin--pee" type="button" aria-expanded="false" aria-controls="pnote-pee" aria-label="Pee Pee Island"></button>
+        </div>
+        <div class="note" id="pnote-pee" role="note">
+          <h3>Avalon Peninsula</h3>
+          <p>Pee Pee Island sits 43 km south of St. John&rsquo;s Harbour in a straight line.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  (function () {
+    /* tap or Enter opens a note (hover and focus already do); one at a time; Escape or a tap elsewhere closes */
+    var pins = document.querySelectorAll(".pin");
+    function closeAll(except) { pins.forEach(function (p) { if (p !== except) p.setAttribute("aria-expanded", "false"); }); }
+    function noteOf(pin) { return document.getElementById(pin.getAttribute("aria-controls")); }
+    pins.forEach(function (pin) {
+      pin.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = pin.getAttribute("aria-expanded") !== "true";
+        closeAll(pin); pin.setAttribute("aria-expanded", String(open));
+      });
+      pin.addEventListener("keydown", function (e) { if (e.key === "Escape") { pin.setAttribute("aria-expanded", "false"); pin.blur(); } });
+    });
+    document.addEventListener("click", function () { closeAll(null); });
+
+    /* phones: the note sits outside the crop's moving layer, so show it from the pin's state */
+    var mo = new MutationObserver(function () {
+      document.querySelectorAll(".crop .pin").forEach(function (p) {
+        var n = noteOf(p), on = p.getAttribute("aria-expanded") === "true" || p.matches(":focus-visible");
+        n.style.opacity = on ? "1" : ""; n.style.visibility = on ? "visible" : ""; n.style.transform = on ? "none" : "";
+      });
+    });
+    pins.forEach(function (p) { mo.observe(p, { attributes: true, attributeFilter: ["aria-expanded"] }); });
+
+    /* Wix scales every element with the window (desktop drawn on a ~1270 px canvas, phones on 372).
+       Drawn at that width and zoomed by the same factor; a frame shorter than the content shrinks it to fit. */
+    var nc = document.querySelector(".nc");
+    function fit() {
+      var root = document.documentElement, w = root.clientWidth, h = root.clientHeight;
+      var z = w <= 480 ? w / 372 : (w >= 1000 ? w / 1270 : 1);
+      document.body.style.zoom = String(z);
+      nc.style.minHeight = "";
+      for (var i = 0; i < 3; i++) {
+        var need = nc.getBoundingClientRect().height;
+        if (need <= h + 1) break;
+        z = z * h / need; document.body.style.zoom = String(z);
+      }
+      nc.style.minHeight = (h / z) + "px";
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+</body>
+</html>
