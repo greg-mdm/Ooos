@@ -7,9 +7,9 @@
 <!-- Slow Stream Studio Shop, Featured Products intro (Greg, 2026-11-16).
      Its own section above the product gallery, kept short so the products
      stay in view: a mini banner (shop name and the discover line on one
-     ruled strip), the 42px "Featured Products" signpost, then one centred
-     lede line, "Value you can feel. Quality you can touch."
-     Then the two pairs as one compact split panel (dark leaning blue on the
+     ruled strip), the 42px "Featured Products" signpost, then the two lines
+     "Value you can feel." and "Quality you can touch." as one compact split
+     panel, one line per side (Greg, 2026-12-07) (dark leaning blue on the
      left, light leaning purple on the right, gradients running opposite ways
      so they meet at the seam). Grey ground from #DADADA at the top to the
      page colour #F1F0F2 at the foot. Hosted at ooos.ca/embeds/featured-products.html: point the Wix Embed HTML
@@ -62,15 +62,12 @@
   .intro__banner span { text-wrap: balance; }
   .intro__title { margin-top: .45em; text-align: center; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.2vw, 42px); line-height: 1.15; letter-spacing: -.01em; color: #06021C; }
 
-  /* the lede: one centred line under the title, every screen (Greg, 2026-11-19) */
-  .intro__lede { margin: clamp(10px, 1.6vw, 18px) auto 0; text-align: center; font-size: clamp(1.2rem, 1.9vw, 1.45rem); font-weight: 500; line-height: 1.35; text-wrap: balance; }
-
   /* the two pairs: one compact split panel */
   .pairs { display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; margin: clamp(18px, 2.6vw, 28px) auto 0;
     border-radius: 18px; overflow: hidden;
     box-shadow: 0 1px 2px rgba(6, 2, 28, .18), 0 18px 40px -24px rgba(58, 10, 156, .55); }
   .pair { padding: clamp(16px, 2.2vw, 22px) clamp(18px, 3vw, 30px); text-align: center; display: flex; flex-direction: column; justify-content: center; }
-  .pair__lead { font-size: clamp(1.04rem, 1.4vw, 1.16rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+  .pair__lead { font-size: clamp(1.2rem, 1.9vw, 1.45rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }   /* one line per side now, so it takes the old lede's size */
   .pair__line { margin-top: .2em; font-size: clamp(.98rem, 1.25vw, 1.06rem); line-height: 1.45; text-wrap: balance; }
 
   /* left: night indigo deepening out to the edge, brightening to blue at the seam */
@@ -100,15 +97,14 @@
   }
   /* phone (Greg, 2026-11-18): the Wix phone embed is 281 x 313 in the editor
      and keeps that shape on every phone. Drawn at 281 wide and zoomed to the
-     real width (script below). The lede holds to one unbroken line. */
+     real width (script below). */
   @media (max-width: 480px) {
     .intro { padding: 16px 10px 14px; }
     .intro__banner { padding: 7px 12px; border-width: .2rem; font-size: .78rem; line-height: 1.35; }
     .intro__title { margin-top: .3em; font-size: 1.5rem; }
-    .intro__lede { margin-top: 6px; font-size: .76rem; white-space: nowrap; letter-spacing: 0; }
-    .pairs { margin-top: 16px; border-radius: 14px; }
-    .pair { padding: 10px 12px; }
-    .pair__lead { font-size: .86rem; }
+    .pairs { margin-top: 14px; border-radius: 14px; }
+    .pair { padding: 12px 12px; }
+    .pair__lead { font-size: .95rem; }
     .pair__line { margin-top: .1em; font-size: .78rem; }
   }
 </style>
@@ -125,16 +121,12 @@ html { background-color: var(--ss-edge); }
   <p class="intro__banner"><b>Slow Stream Studio Shop</b> <i aria-hidden="true">&bull;</i> <span>Discover original artwork and multimedia designs</span></p>
   <h2 class="intro__title" id="fp-title">Featured Products</h2>
 
-  <p class="intro__lede">Value you can feel. Quality you can touch.</p>
-
   <div class="pairs">
     <div class="pair pair--dark">
-      <p class="pair__lead">Pick an original piece to treasure.</p>
-      <p class="pair__line">Chart its journey from here to anywhere.</p>
+      <p class="pair__lead">Value you can feel.</p>
     </div>
     <div class="pair pair--light">
-      <p class="pair__lead">Collect a creation.</p>
-      <p class="pair__line">Find a favourite. Give it a home.</p>
+      <p class="pair__lead">Quality you can touch.</p>
     </div>
   </div>
 </section>
