@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Ecology Wing | Slow Stream</title>
+<!-- Slow Stream: the Media Ecology Wing tour trivia (Greg, 2026-12-07). The Wix
+     version of this quiz was lost, so it is rebuilt here as one embed from
+     Greg's copy, in the old layout: the header band (Greg’s hero image),
+     "Always:" with four rules to choose from, the three thinkers (each opens to a quote, 2026-12-07),
+     and two cards on a teal-to-blue ground that open to reveal a line.
+     The header is Greg’s hero (/assets/slowstream/media-ecology-tour-trivia-hero.webp);
+     the brush arrow is drawn in SVG.
+     Hosted at ooos.ca/embeds/media-ecology-quiz.html: point a Wix Embed HTML
+     element at it with Website address. Desktop frame: 1270 wide, 1670
+     high. Phone frame: 372 wide, 1790 high (room for the longest thinker
+     quote open; one opens at a time). The last band stretches to
+     fill whatever height the frame gives, so no gap opens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style id="ss-edge">html, body { background: #0F0222; }</style>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; padding: 0; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #B79CFF; outline-offset: 4px; }
+
+  .wing {
+    --gutter: 12%;
+    --violet: #B79CFF;
+    display: flex; flex-direction: column; min-height: 100%;
+    color: #E8ECF4; background: #0F0222;
+    font-family: Poppins, "Century Gothic", Arial, sans-serif; font-weight: 400; overflow-wrap: break-word;
+  }
+
+  /* ---------- header band: Greg’s Media Ecology Wing hero (2026-12-07), cropped a little top and
+     bottom; the words in it are kept in the HTML for screen readers ---------- */
+  .head { position: relative; background: #0A0614; line-height: 0; }
+  /* the photo’s bottom edge melts into the quiz band below, so no seam shows */
+  .head::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(180deg, rgba(10,6,20,0), #0A0614); pointer-events: none; }
+  .head img { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 560; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---------- the quiz: Always: and four rules ---------- */
+  .quiz {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(2rem, 6vw, 6rem); row-gap: 1.5rem;
+    padding: clamp(2.5rem, 4.5vw, 4rem) var(--gutter);
+    background: linear-gradient(180deg, #0A0614, #0F0222);
+  }
+  .quiz h2 { font-weight: 700; font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1; color: #FFFFFF; }
+  .rules { display: grid; gap: .55rem; }
+  .rule {
+    display: flex; align-items: baseline; gap: .7rem; width: 100%; text-align: left;
+    padding: .55rem 1.1rem; border-radius: 999px;
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.3;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  .rule__letter { font-weight: 300; color: #E6E6FA; min-width: 1.6em; }
+  .rule__word { font-weight: 700; color: #FFFFFF; }
+  .rule:hover { background: rgba(183,156,255,.12); }
+  .rule[aria-pressed="true"], .rule.is-echo { background: linear-gradient(90deg, rgba(108,11,244,.55), rgba(108,11,244,0)); }
+  .rule[aria-pressed="true"] .rule__letter, .rule.is-echo .rule__letter { color: #FFFFFF; }
+
+  /* the brush arrow pointing up at the rules, with "Choose your rule" */
+  .choose { grid-column: 2; display: flex; align-items: center; gap: .9rem; padding-left: 1.1rem; color: #E6E6FA; font-size: clamp(1.05rem, 1.3vw, 1.25rem); font-weight: 500; }
+  .choose svg { flex: none; width: clamp(3.5rem, 5vw, 4.5rem); height: auto; color: var(--violet); }
+
+  /* ---------- the rules of three: three thinkers to agree with ---------- */
+  .three {
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem);
+    padding: clamp(2.5rem, 4.5vw, 4rem) var(--gutter);
+    background: radial-gradient(ellipse 60% 90% at 15% 50%, #19042D, transparent 75%), #0F0222;
+  }
+  .three__label { font-weight: 300; font-size: clamp(.8rem, 1vw, 1rem); letter-spacing: .28em; color: #E6E6FA; }
+  .three h2 { margin: .35rem 0 1.25rem; font-weight: 700; font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.2; color: #FFFFFF; white-space: nowrap; }
+  .thinkers { display: grid; gap: .75rem; }
+  /* each thinker is one white container: the name row on top, the quote opening inside it */
+  .thinker {
+    border-radius: 30px; color: #06021C; background: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(6,2,28,.35);
+    transition: background-color .25s ease, border-radius .3s ease;
+  }
+  .thinker__name {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; text-align: left;
+    padding: .9rem 1.25rem; border-radius: 30px; font-weight: 500; font-size: clamp(1rem, 1.25vw, 1.2rem);
+  }
+  .thinker__mark { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #ECEBF6; color: #5B04DE; font-weight: 700; font-size: 1.25rem; line-height: 1; transition: transform .35s cubic-bezier(.34,1.56,.64,1), background-color .25s ease, color .25s ease; }
+  .thinker__quote { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+  .thinker__quote > p { overflow: hidden; padding: 0 1.4rem; max-width: 60ch; font-weight: 400; font-size: clamp(.95rem, 1.1vw, 1.05rem); line-height: 1.6; color: #2A2340; text-wrap: balance; }
+  .thinker.is-open { background: #E6E6FA; border-radius: 24px; }
+  .thinker.is-open .thinker__quote { grid-template-rows: 1fr; }
+  .thinker.is-open .thinker__quote > p { padding-bottom: 1.25rem; }
+  .thinker.is-open .thinker__mark { background: #5B04DE; color: #FFFFFF; transform: rotate(45deg); }
+  .three__text { max-width: 60ch; font-weight: 300; font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.55; color: #E8ECF4; text-wrap: balance; }
+
+  /* ---------- the two cards on the teal-to-blue ground ---------- */
+  .cards {
+    flex: 1 1 auto;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(2.5rem, 4.5vw, 4rem) var(--gutter);
+    background: radial-gradient(ellipse 50% 80% at 80% 20%, rgba(77,174,255,.35), transparent 70%), linear-gradient(120deg, #008080 0%, #4A7A9B 45%, #4458AA 70%, #19007D 100%);
+  }
+  .card {
+    display: grid; align-items: center; min-height: clamp(15rem, 22vw, 19rem);
+    padding: clamp(1.75rem, 3vw, 2.75rem); border-radius: 28px; text-align: center;
+    color: #FFFFFF; background: linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.06));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 18px 40px rgba(6,2,28,.3);
+  }
+  .card__face, .card__back { grid-area: 1 / 1; display: grid; justify-items: center; gap: 1.4rem; transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .card__back { opacity: 0; transform: scale(.9); visibility: hidden; }
+  .card.is-open .card__face { opacity: 0; transform: scale(1.08); visibility: hidden; }
+  .card.is-open .card__back { opacity: 1; transform: none; visibility: visible; }
+  .card h3 { font-weight: 700; font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.3; letter-spacing: .04em; text-wrap: balance; text-shadow: 0 1px 3px rgba(6,2,28,.35); }
+  .card p { max-width: 55ch; font-weight: 400; font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.55; text-wrap: balance; text-shadow: 0 1px 3px rgba(6,2,28,.35); }
+  .pill {
+    padding: .7rem 1.5rem; border-radius: 999px; border: 2px solid #FFFFFF;
+    font-weight: 500; font-size: clamp(.95rem, 1.1vw, 1.05rem);
+    transition: background-color .25s ease, color .25s ease;
+  }
+  .pill:hover { background: #FFFFFF; color: #19007D; }
+  .pill--quiet { border-color: rgba(255,255,255,.6); font-size: .95rem; padding: .5rem 1.2rem; }
+
+  /* ---------- phone: everything stacks in one column ---------- */
+  @media (max-width: 48rem) {
+    .wing { --gutter: 1.5rem; }
+    .quiz { grid-template-columns: minmax(0, 1fr); }
+    .choose { grid-column: 1; }
+    .three { grid-template-columns: minmax(0, 1fr); }
+    .cards { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card__face, .card__back, .thinker, .thinker__mark, .thinker__quote, .rule { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wing">
+
+  <header class="head">
+    <img src="/assets/slowstream/media-ecology-tour-trivia-hero.webp" width="1920" height="560" alt="" fetchpriority="high">
+    <p class="sr-only">Ooo! Media Ecology Wing</p>
+    <h1 class="sr-only">Tour Trivia</h1>
+  </header>
+
+  <section class="quiz" aria-labelledby="always">
+    <h2 id="always">Always:</h2>
+    <ul class="rules" role="group" aria-labelledby="always">
+      <li><button class="rule" type="button" aria-pressed="false" data-rule="a"><span class="rule__letter">A)</span><span class="rule__word">historicize</span></button></li>
+      <li><button class="rule" type="button" aria-pressed="false" data-rule="b"><span class="rule__letter">B)</span><span class="rule__word">anachronize</span></button></li>
+      <li><button class="rule" type="button" aria-pressed="false" data-rule="c"><span class="rule__letter">C)</span><span class="rule__word">contemplate</span></button></li>
+      <li><button class="rule" type="button" aria-pressed="false" data-rule="d"><span class="rule__letter">D)</span><span class="rule__word">all of the above</span></button></li>
+    </ul>
+    <p class="choose">
+      <!-- a brush-stroke arrow curling up toward the rules -->
+      <svg viewBox="0 0 72 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M66 34C48 36 26 32 14 14" stroke-width="5"/>
+        <path d="M8 22 13 12l11 2" stroke-width="4.5"/>
+      </svg>
+      Choose your rule
+    </p>
+  </section>
+
+  <section class="three" aria-labelledby="whom">
+    <div>
+      <p class="three__label">TAP THE RULES OF THREE</p>
+      <h2 id="whom">With whom do you agree?</h2>
+      <ul class="thinkers">
+        <li class="thinker"><button class="thinker__name" type="button" aria-expanded="false" aria-controls="q-jameson">Fredric Jameson, Durham<span class="thinker__mark" aria-hidden="true">+</span></button><div class="thinker__quote" id="q-jameson"><p>“Always historicize!” opens <cite>The Political Unconscious</cite> (1981) and became a habit of the humanities: look at a thing inside the moment that made it. Understand the context that gave it meaning.</p></div></li>
+        <li class="thinker"><button class="thinker__name" type="button" aria-expanded="false" aria-controls="q-mitchell">W. J. T. Mitchell, Oslo<span class="thinker__mark" aria-hidden="true">+</span></button><div class="thinker__quote" id="q-mitchell"><p>“Always anachronize” means placing a thing outside its own time on purpose and seeing what the mismatch shows. He calls it a probe: a tool to try, not a doctrine. (2013, University of Oslo)</p></div></li>
+        <li class="thinker"><button class="thinker__name" type="button" aria-expanded="false" aria-controls="q-mcluhan">Marshall McLuhan, Toronto<span class="thinker__mark" aria-hidden="true">+</span></button><div class="thinker__quote" id="q-mcluhan"><p>“There is absolutely no inevitability as long as there is a willingness to contemplate what is happening.” (1967)</p></div></li>
+      </ul>
+    </div>
+    <p class="three__text">Historicizing, anachronizing, and contemplating shift attention in different ways. What we notice becomes meaningful, and what we attend to gains value.</p>
+  </section>
+
+  <section class="cards" aria-label="The rules of three">
+    <article class="card">
+      <div class="card__face">
+        <h3>MEANING IS SHARED AND CO-CREATED WITH OTHERS</h3>
+        <button class="pill" type="button" aria-expanded="false" aria-controls="card-1-back">Why not try the rules of three?</button>
+      </div>
+      <div class="card__back" id="card-1-back">
+        <p>Try withholding judgment. Slow down and simply observe. A closer look may reveal new perspectives.</p>
+        <button class="pill pill--quiet" type="button" data-close>Say less</button>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card__face">
+        <h3>HAVE YOU MADE ENOUGH ROOM FOR OTHERS?</h3>
+        <button class="pill" type="button" aria-expanded="false" aria-controls="card-2-back">Look a little bit closer. See..</button>
+      </div>
+      <div class="card__back" id="card-2-back">
+        <p>Knowing what matters to others can enrich what feels meaningful to you.</p>
+        <button class="pill pill--quiet" type="button" data-close>Say less</button>
+      </div>
+    </article>
+  </section>
+
+</main>
+<script>
+  // the rules: one choice at a time; "all of the above" lights A to C as well
+  const rules = [...document.querySelectorAll('.rule')];
+  rules.forEach(btn => btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    rules.forEach(r => { r.setAttribute('aria-pressed', 'false'); r.classList.remove('is-echo'); });
+    if (!on) return;
+    btn.setAttribute('aria-pressed', 'true');
+    if (btn.dataset.rule === 'd') rules.slice(0, 3).forEach(r => r.classList.add('is-echo'));
+  }));
+
+  // the thinkers: tap a name to open its quote inside the container, tap again to close it
+  // one quote open at a time, so the Wix frame (a fixed height) always has room for it
+  const names = [...document.querySelectorAll(".thinker__name")];
+  names.forEach(btn => btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    names.forEach(b => { b.setAttribute("aria-expanded", "false"); b.closest(".thinker").classList.remove("is-open"); });
+    btn.setAttribute("aria-expanded", String(open));
+    btn.closest(".thinker").classList.toggle("is-open", open);
+  }));
+
+  // the cards: the pill opens the back; "Say less" turns it round again
+  document.querySelectorAll('.card').forEach(card => {
+    const open = card.querySelector('.card__face .pill');
+    const close = card.querySelector('[data-close]');
+    open.addEventListener('click', () => { card.classList.add('is-open'); open.setAttribute('aria-expanded', 'true'); close.focus({ preventScroll: true }); });
+    close.addEventListener('click', () => { card.classList.remove('is-open'); open.setAttribute('aria-expanded', 'false'); open.focus({ preventScroll: true }); });
+  });
+</script>
+</body>
+</html>
