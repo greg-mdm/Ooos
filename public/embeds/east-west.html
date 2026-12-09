@@ -95,6 +95,11 @@
     .paths { grid-template-columns: minmax(0, 1fr); }
     .arch { aspect-ratio: 1.4; }
     .arch > p { font-size: 1.0625rem; }
+    /* phone (Greg, 2026-12-08): the two shapes split the band evenly so they never overlap,
+       and the puffin's path becomes a straight band that runs edge to edge, bridging the section */
+    .paths { grid-template-rows: repeat(2, minmax(0, 1fr)); row-gap: .75rem; }
+    .arch { aspect-ratio: auto; min-height: 0; height: 100%; }
+    .arch--puffin { width: calc(100% + 2 * var(--panel-gutter)); max-width: none; border-radius: 0; box-shadow: none; padding: 6% 11%; }
   }
   @media (prefers-reduced-motion: reduce) {
     .arch > h3, .arch > p { transition: opacity .2s linear; transform: none !important; }
