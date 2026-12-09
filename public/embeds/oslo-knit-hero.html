@@ -205,6 +205,18 @@
   @media (prefers-reduced-motion: reduce) { .kh__heart img, .kh__zoom img { animation: none; } .kh__chip { transition: none; } }
   @container (max-width: 600px) { .kh__chip { font-size: 11px; top: 8%; } }
 
+  /* no grey bars at the braids (Greg, 2026-12-08): the banner art has clear margins above the top braid
+     (rows 0 to 62 of 1500) and below the bottom braid (1450 to 1500), where the old grey ground showed through.
+     The frame now crops to the braids (rows 62 to 1450), the top braid's scallops sit on the white card above,
+     and the spread below slides up under the bottom braid's scallops so its lavender shows between them.
+     The hotspot and chip positions are re-measured for the shorter frame. */
+  .kh__art { aspect-ratio: 3600 / 1388; overflow: hidden; background: linear-gradient(#FFFFFF 50%, transparent 50%); }
+  .kh__art > img { position: absolute; left: 0; top: calc(-62 / 3600 * 100cqw); width: 100%; height: auto; }
+  .kh__art + .kp { margin-top: calc(-20 / 3600 * 100cqw); }
+  .kh__spot { top: 29.4%; height: 18.8%; }
+  .kh__chip { top: 15%; }
+  @container (max-width: 600px) { .kh__chip { top: 4.2%; } }
+
   /* SKANDI CAN and Sinnataggen as an open magazine spread (Greg, 2026-12-04; from the headless pilot):
      a light page and a dark page meeting at a shaded fold on the saved lavender wave ground, gloss across
      the paper, a soft shadow under the book. No divider lines, no grey panels: each fact block hangs off
