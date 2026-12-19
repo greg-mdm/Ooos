@@ -279,6 +279,12 @@
 :root { --ss-edge: #F1F0F2; }
 html { background-color: var(--ss-edge); }
 </style>
+<style>
+/* no scroll bar inside the Wix frame: the host page has the only one (Greg, 2026-12-19).
+   Hidden, not locked, so anything past a short frame can still be reached. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+</style>
 </head>
 <body>
 <section class="kh" id="kh" aria-label="Sunbathing in Oslo: the SKANDI · CAN knit">

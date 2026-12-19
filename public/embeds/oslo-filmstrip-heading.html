@@ -10,7 +10,7 @@
      through the middle, and below it four of Greg's Oslo photos as square
      frames edge to edge, a thin #DADADA line between them. Four across on
      wide screens, two by two on phones. The squares set the height: about
-     1270 x 470 on desktop and 281 x 400 on phones.
+     1270 x 495 on desktop and 281 x 400 on phones.
      Hosted at ooos.ca/embeds/oslo-filmstrip-heading.html; point a Wix Embed
      HTML element at it with Link. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,6 +55,12 @@
    The page ground is that exact colour, so the frame edge blends with the strip. (No side fade: Greg, 2026-12-04.) */
 :root { --ss-edge: #DADADA; }
 html { background-color: var(--ss-edge); }
+</style>
+<style>
+/* no scroll bar inside the Wix frame: the host page has the only one (Greg, 2026-12-19).
+   Hidden, not locked, so anything past a short frame can still be reached. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 </style>
 </head>
 <body>
