@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <!-- embedded elsewhere (Greg, 2026-10-31: the Slow Stream site) the board
-     ends at Portal 60: ?embed=1 hides the footnotes under it -->
+     ends at the board itself: ?embed=1 hides Portal 60 and the footnotes -->
 <script>if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add("is-embed");</script>
 <title>Twelve Signs: decode board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -265,7 +265,7 @@
   }
   @media (max-width:360px){ .chip{font-size:8px;letter-spacing:-.2px;left:5px;right:5px} }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-  html.is-embed .foot{display:none}
+  html.is-embed .foot, html.is-embed .portal{display:none}
 </style>
 </head>
 <body>
