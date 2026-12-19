@@ -266,6 +266,22 @@
   @media (max-width:360px){ .chip{font-size:8px;letter-spacing:-.2px;left:5px;right:5px} }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   html.is-embed .foot, html.is-embed .portal{display:none}
+  /* embedded (Greg, 2026-12-19): the host page has the only scroll bar. An
+     opened tablet floats over the board, so the board never grows. */
+  html.is-embed{scrollbar-width:none}
+  html.is-embed::-webkit-scrollbar, html.is-embed body::-webkit-scrollbar{display:none}
+  html.is-embed .board{position:relative}
+  html.is-embed .tile[data-open="1"]{position:static;grid-column:auto;aspect-ratio:1.42/1;
+    transform:none!important;transition:none}
+  html.is-embed .tile[data-lit="1"][data-open="1"] .face{position:absolute;z-index:5;
+    top:var(--open-top,29px);left:29px;right:29px;width:auto;height:auto;
+    box-shadow:inset 4px 4px 9px var(--carve-dark), inset -4px -4px 9px var(--carve-light),
+      0 0 0 9px var(--robins), 0 18px 60px 12px #010009}
+  @media (max-width:560px){
+    html.is-embed .tile[data-lit="1"][data-open="1"] .face{left:7px;right:7px;
+      box-shadow:inset 4px 4px 9px var(--carve-dark), inset -4px -4px 9px var(--carve-light),
+        0 0 0 7px var(--robins), 0 14px 40px 8px #010009}
+  }
 </style>
 </head>
 <body>
@@ -625,7 +641,17 @@ function ignite(b,s){
   b.setAttribute('aria-label',s.name+', lit');
   tally();
 }
-function open(i){ closeAll(); tiles[i].dataset.open='1'; tiles[i].setAttribute('aria-expanded','true'); }
+function open(i){ closeAll(); tiles[i].dataset.open='1'; tiles[i].setAttribute('aria-expanded','true'); placeOpen(); }
+/* embedded: start the opened tablet level with the one tapped, moved up only
+   as far as it must to stay inside the board */
+function placeOpen(){
+  if(!document.documentElement.classList.contains('is-embed')) return;
+  const t=tiles.find(t=>t.dataset.open==='1'); if(!t) return;
+  const f=t.querySelector('.face'), ring=innerWidth<=560?7:9;
+  const max=t.closest('.board').clientHeight-f.offsetHeight-ring;
+  f.style.setProperty('--open-top', Math.max(ring,Math.min(t.offsetTop+ring,max))+'px');
+}
+addEventListener('resize',placeOpen);
 function closeAll(){ tiles.forEach(t=>{t.dataset.open='0';t.setAttribute('aria-expanded','false');}); }
 function tally(){
   const n=tiles.filter(t=>t.dataset.lit==='1').length;
