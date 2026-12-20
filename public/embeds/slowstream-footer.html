@@ -16,6 +16,8 @@
           period, set in the waves' pocket the way the brand card has it;
        3. the seabed: layered dark bands with fine violet edges, generated
           for the box width so the art matches on every screen.
+     Phones (under 600 wide): no clouds, a smooth solid gradient after Greg's
+     banner: lilac at the top, violet below, dark at both sides (2026-12-20).
      No WebGL or reduced motion: a still CSS gradient with the same spotlight.
      Hosted at ooos.ca/embeds/slowstream-footer.html; point a Wix Embed HTML
      element at it with Link. -->
@@ -44,6 +46,14 @@
     text-shadow: 0 .03em 0 rgba(255, 255, 255, .38), 0 -.02em .03em rgba(6, 2, 28, .35); }
   .pebble { display: inline-block; width: .19em; height: .19em; margin-left: .06em; border-radius: 50%; background: currentColor;
     box-shadow: 0 .03em 0 rgba(255, 255, 255, .38); }
+
+  /* phones: solid colour, no moving clouds */
+  @media (max-width: 599px) {
+    .foot { background:
+      linear-gradient(90deg, #12042A 0%, rgba(30, 6, 78, .90) 3%, rgba(42, 8, 112, .68) 7%, rgba(58, 15, 160, .43) 12%, rgba(58, 15, 160, .24) 18%, rgba(58, 15, 160, .10) 25%, rgba(58, 15, 160, .03) 33%, rgba(58, 15, 160, 0) 42%, rgba(58, 15, 160, 0) 58%, rgba(58, 15, 160, .03) 67%, rgba(58, 15, 160, .10) 75%, rgba(58, 15, 160, .24) 82%, rgba(58, 15, 160, .43) 88%, rgba(42, 8, 112, .68) 93%, rgba(30, 6, 78, .90) 97%, #12042A 100%),
+      linear-gradient(180deg, #DCCBFF 0%, #C4A6F8 30%, #8E5EEA 76%); }
+    .foot canvas { display: none; }
+  }
 
   /* the seabed */
   .seabed { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; width: 100%; display: block; }
@@ -144,6 +154,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
   window.addEventListener("resize", layout);
 
   /* ---- the water: the ooos.ca nav-band aurora, in Slow Stream colours ---- */
+  if (window.matchMedia("(max-width: 599px)").matches) return;   /* phones: the solid gradient */
   if (reduce) return;                                   /* the still CSS water stays */
   var gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
   if (!gl) return;
