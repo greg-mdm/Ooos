@@ -9,7 +9,7 @@
      then the map of Canada. Hover, focus or tap a red pin for its note. Copy is
      Greg's, verbatim. Sits above the clown section.
      Hosted at ooos.ca/embeds/nature-calls.html: point a Wix Embed HTML element at
-     it with Website address. Desktop frame: 1270 wide, about 685 high.
+     it with Website address. Desktop frame: 1270 wide, about 680 high.
      Map images must not use decoding="async": inside a Wix frame they stay blank on a first visit (2026-12-20).
      Phones: the chat, then the clipping, then the whole map in its frame; a
      shorter frame shrinks it to fit. Phone frame: 372 wide, about 892 high. -->
@@ -28,7 +28,7 @@
   .scene img { width: 100%; height: auto; }
 
   /* the map, whole, in a navy frame: Darkest Indigo #06021C, the same blue as the notes (Greg, 2026-12-05) */
-  .map { position: relative; border: 8px solid #06021C; background: #06021C; }
+  .map { position: relative; border: 5px solid #06021C; background: #06021C; }
   .map__inner { position: relative; }
   .map__inner > img { width: 100%; height: auto; }
 
@@ -100,7 +100,7 @@
     .crop--clip { aspect-ratio: 945 / 787; margin-top: -8px; }
     .crop--clip .crop__inner { left: calc(-1054 / 945 * 100%); width: calc(1999 / 945 * 100%); }
     /* the map stays whole, in its navy frame: the zoomed-out globe map drawn for phones */
-    .map--phone { border-width: 5px; }
+    .map--phone { border-width: 4px; }
     /* the note opens as a card just above the map, over the clipping, so it never hides a pin */
     .map--phone .note { left: 0; right: 0; top: auto; bottom: calc(100% + 10px); width: auto; padding: 11px 14px 12px; }
     .map--phone .note::before { content: none; }
