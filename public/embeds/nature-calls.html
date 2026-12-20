@@ -10,6 +10,7 @@
      Greg's, verbatim. Sits above the clown section.
      Hosted at ooos.ca/embeds/nature-calls.html: point a Wix Embed HTML element at
      it with Website address. Desktop frame: 1270 wide, about 685 high.
+     Map images must not use decoding="async": inside a Wix frame they stay blank on a first visit (2026-12-20).
      Phones: the chat, then the clipping, then the whole map in its frame; a
      shorter frame shrinks it to fit. Phone frame: 372 wide, about 892 high. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,10 +152,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
       <div class="map">
         <div class="map__inner">
           <img src="https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp" srcset="https://ooos.ca/assets/slowstream/poo-pee-map-1000.webp 1000w, https://ooos.ca/assets/slowstream/poo-pee-map-2000.webp 2000w" sizes="100vw"
-               width="2000" height="471" alt="Map of Canada marking Poo Poo Point near Vancouver, British Columbia, and Pee Pee Island near St. John's, Newfoundland and Labrador." loading="lazy" decoding="async">
+               width="2000" height="471" alt="Map of Canada marking Poo Poo Point near Vancouver, British Columbia, and Pee Pee Island near St. John's, Newfoundland and Labrador.">
           <button class="pin pin--poo" type="button" aria-haspopup="dialog" aria-controls="trail" aria-describedby="note-poo" aria-label="Poo Poo Point: enlarge the paragliding photo"></button>
           <div class="note note--poo" id="note-poo" role="note">
-            <picture><source type="image/webp" srcset="https://ooos.ca/assets/slowstream/poo-poo-point-launch-1024.webp"><img class="note__photo" src="https://ooos.ca/assets/slowstream/poo-poo-point-launch-1024.jpg" width="1024" height="682" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/webp" srcset="https://ooos.ca/assets/slowstream/poo-poo-point-launch-1024.webp"><img class="note__photo" src="https://ooos.ca/assets/slowstream/poo-poo-point-launch-1024.jpg" width="1024" height="682" alt="" loading="lazy"></picture>
             <h3>Pacific Northwest</h3>
             <p>Poo Poo Point sits approximately 212 km from Vancouver City Hall. Pictured: A perfect paragliding launch from Tiger Mountain in Washington State.</p>
             <span class="note__more">Select the marker to enlarge the photo</span>
@@ -178,7 +179,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
         <div class="map__inner">
           <!-- phone map: zoomed out on the globe; Canadian points red, the one U.S. point (Poo Poo Point) blue -->
           <img src="https://ooos.ca/assets/slowstream/poo-pee-map-phone-1200.webp" srcset="https://ooos.ca/assets/slowstream/poo-pee-map-phone-744.webp 744w, https://ooos.ca/assets/slowstream/poo-pee-map-phone-1200.webp 1200w" sizes="100vw"
-               width="1200" height="1000" alt="Globe view of North America marking Vancouver, British Columbia, and Poo Poo Point in Washington State, and St. John’s and Pee Pee Island in Newfoundland and Labrador." loading="lazy" decoding="async">
+               width="1200" height="1000" alt="Globe view of North America marking Vancouver, British Columbia, and Poo Poo Point in Washington State, and St. John’s and Pee Pee Island in Newfoundland and Labrador.">
           <button class="pin pin--poo" type="button" aria-haspopup="dialog" aria-controls="trail" aria-label="Poo Poo Point: enlarge the paragliding photo"></button>
           <button class="pin pin--pee" type="button" aria-expanded="false" aria-controls="pnote-pee" aria-label="Pee Pee Island"></button>
           <div class="note" id="pnote-pee" role="note">
@@ -197,7 +198,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
         <figure class="trail__fig">
           <picture><source type="image/webp" srcset="https://ooos.ca/assets/slowstream/poo-poo-point-launch-1024.webp">
           <img src="https://ooos.ca/assets/slowstream/poo-poo-point-launch-1024.jpg" width="1024" height="682"
-               alt="A paraglider over the valley from the grassy launch at Poo Poo Point on Tiger Mountain, Washington State, with people waiting on the slope below" decoding="async"></picture>
+               alt="A paraglider over the valley from the grassy launch at Poo Poo Point on Tiger Mountain, Washington State, with people waiting on the slope below"></picture>
           <figcaption>Photo by Quantum Guru via Washington Trails Association</figcaption>
         </figure>
         <div class="trail__text">
