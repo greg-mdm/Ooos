@@ -105,12 +105,11 @@
      editor width (281) and the script zooms it to the real width */
   @media (max-width: 480px) {
     .ack { gap: 14px 0; padding: 20px 16px 22px; align-content: center; }   /* keep the three rows together; a tall Wix frame no longer pulls them apart (Greg, 2026-12-05) */
-    .logo { justify-self: center; }
     .ack__sign { max-width: 220px; }
     .ack__eyebrow { font-size: .68rem; letter-spacing: .18em; }
     .ack__lead { font-size: 1.08rem; max-width: none; }
     .ack__welcome { font-size: .6rem; }
-    .logo { max-width: 200px; }
+    .logo { display: none; }   /* no logo or name on phones: the sections around it already carry them (Greg, 2026-12-20) */
   }
   @media (max-width: 480px) { .ack__hello-words { font-size: .9rem; } .ack__hello-gloss { font-size: .72rem; white-space: normal; width: max-content; max-width: 240px; } }
   @media (prefers-reduced-motion: reduce) { .ack__sign-face, .ack__hello-gloss { transition: none; } }
@@ -136,10 +135,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
       <span class="ack__sign" role="img" aria-label="Street sign reading Tkar&oacute;n:to, which turns to read Toronto, Canada">
         <picture class="ack__sign-face ack__sign-face--one">
           <source type="image/webp" srcset="https://ooos.ca/assets/slowstream/toronto-canada-sign-640.webp 640w, https://ooos.ca/assets/slowstream/toronto-canada-sign-1200.webp 1200w" sizes="(min-width: 821px) 280px, 80vw">
-          <img src="https://ooos.ca/assets/slowstream/toronto-canada-sign-1200.webp" width="2484" height="816" alt="" decoding="async">
+          <img src="https://ooos.ca/assets/slowstream/toronto-canada-sign-1200.webp" width="2484" height="816" alt="">
         </picture>
         <span class="ack__sign-face ack__sign-face--two" aria-hidden="true">
-          <img src="https://ooos.ca/assets/slowstream/toronto-sign-blank-1200.webp" srcset="https://ooos.ca/assets/slowstream/toronto-sign-blank-640.webp 640w, https://ooos.ca/assets/slowstream/toronto-sign-blank-1200.webp 1200w" sizes="(min-width: 821px) 280px, 80vw" width="2484" height="816" alt="" loading="lazy" decoding="async">
+          <img src="https://ooos.ca/assets/slowstream/toronto-sign-blank-1200.webp" srcset="https://ooos.ca/assets/slowstream/toronto-sign-blank-640.webp 640w, https://ooos.ca/assets/slowstream/toronto-sign-blank-1200.webp 1200w" sizes="(min-width: 821px) 280px, 80vw" width="2484" height="816" alt="" loading="lazy">
           <span class="ack__sign-name" lang="moh">Tkar&oacute;n:to</span>
         </span>
       </span>
@@ -156,7 +155,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
       </span>
       <span class="logo">
         <span class="logo__art" role="img" aria-label="Slow Stream">
-          <img src="https://ooos.ca/assets/slowstream/slow-stream-waves-1200.webp" srcset="https://ooos.ca/assets/slowstream/slow-stream-waves-640.webp 640w, https://ooos.ca/assets/slowstream/slow-stream-waves-1200.webp 1200w" sizes="(min-width: 821px) 280px, 70vw" width="1200" height="562" alt="" decoding="async">
+          <img src="https://ooos.ca/assets/slowstream/slow-stream-waves-1200.webp" srcset="https://ooos.ca/assets/slowstream/slow-stream-waves-640.webp 640w, https://ooos.ca/assets/slowstream/slow-stream-waves-1200.webp 1200w" sizes="(min-width: 821px) 280px, 70vw" width="1200" height="562" alt="">
           <span class="logo__word" aria-hidden="true">Slow Stream<span class="pebble"></span></span>
         </span>
       </span>
