@@ -6,22 +6,23 @@
 <title>Humpback whale | Slow Stream</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#06021c}
 body{display:grid;place-items:center}
-main{position:relative;width:min(100vw,145.97938vh);aspect-ratio:2832/1940;container-type:inline-size;background:#06021c;isolation:isolate;overflow:hidden}
+/* Keep typography at its prior fitted size. Allow bottom bleed on wide frames, limited to protect the lower controls. */
+main{position:relative;width:100%;height:min(100%,68.502825vw);--unit:min(1vw,1.4597938vh);--photo-height:min(68.502825vw,112%);background:#06021c;isolation:isolate;overflow:hidden}
 img,svg,button,.card{position:absolute;display:block}
-img,.edge{inset:0;width:100%;height:100%;pointer-events:none}
+img,.edge{inset:0;width:100%;height:var(--photo-height);pointer-events:none}
 .jelly{left:6%;top:17%;width:14.6%;--rest:.45}
-.card{border:.17cqw solid #f7f7ff}
-.card{left:60.6%;top:70%;width:30.45%;height:25%;border-radius:3.35cqw;background:radial-gradient(ellipse at 56% 120%,#d5c8b6 0%,transparent 60%),linear-gradient(170deg,#168eaa,#43b4a5 42%,#b1b7ae 90%);box-shadow:0 -.35cqw 1.35cqw #7000f4a8,inset 0 0 2.5cqw #1b61792b}
+.card{border:calc(.17 * var(--unit)) solid #f7f7ff}
+.card{left:60.6%;top:70%;width:30.45%;height:25%;border-radius:calc(3.35 * var(--unit));background:radial-gradient(ellipse at 56% 120%,#d5c8b6 0%,transparent 60%),linear-gradient(170deg,#168eaa,#43b4a5 42%,#b1b7ae 90%);box-shadow:0 -calc(.35 * var(--unit)) calc(1.35 * var(--unit)) #7000f4a8,inset 0 0 calc(2.5 * var(--unit)) #1b61792b}
 
-/* Coordinates relative to the full uncropped WebP. The capsule is part of the image. */
-.label{position:absolute;pointer-events:none;z-index:1;white-space:nowrap;color:#e8ecf4;font-family:Poppins,Arial,sans-serif;font-weight:400;transform:translateY(-50%);left:48.25%;top:23.02%;font-size:1.74cqw;line-height:1.27}
+/* The baked capsule, hit area and contour use the same full-width image coordinates. */
+.label{position:absolute;pointer-events:none;z-index:1;white-space:nowrap;color:#e8ecf4;font-family:Poppins,Arial,sans-serif;font-weight:400;transform:translateY(-50%);left:48.25%;top:calc(.2302 * var(--photo-height));font-size:calc(1.74 * var(--unit));line-height:1.27}
 strong{font-weight:700}
-button{appearance:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;left:42.8%;top:13.65%;width:54.1%;height:18.8%;border-radius:99cqw;background:transparent;cursor:pointer}
+button{appearance:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;left:42.8%;top:calc(.1365 * var(--photo-height));width:54.1%;height:calc(.188 * var(--photo-height));border-radius:calc(99 * var(--unit));background:transparent;cursor:pointer}
 button svg{width:auto;aspect-ratio:1;height:56%;right:9.3%;top:22%;transform:rotate(21deg)}
-button:focus-visible{outline:max(2px,.2cqw) solid #91fff6;outline-offset:.25cqw}
-button[aria-pressed=true] svg,button:focus-visible svg{filter:drop-shadow(0 0 .65cqw #66ecee)}
+button:focus-visible{outline:max(2px,calc(.2 * var(--unit))) solid #91fff6;outline-offset:calc(.25 * var(--unit))}
+button[aria-pressed=true] svg,button:focus-visible svg{filter:drop-shadow(0 0 calc(.65 * var(--unit)) #66ecee)}
 @media(hover:hover){button:hover svg{filter:brightness(1.22)}}
 .edge{opacity:0;transition:opacity .22s}
 button[aria-pressed=true]~.edge{opacity:1}
@@ -31,19 +32,19 @@ button[aria-pressed=true]~.edge{opacity:1}
 
 /* The image source and these rules share the same iframe breakpoint. */
 .compact{display:none}
-@media (max-width:767px){
+@media (max-width:767px){main{--photo-height:min(68.502825vw,108%)}
 .jelly{left:2.8%;top:18%;width:18%;--rest:.58}
-.card{border:max(1px,.35cqw) solid #f7f7ff}
-.card{left:50%;top:65%;width:46%;height:31%;border-radius:5.5cqw;background:radial-gradient(ellipse at 56% 120%,#d5c8b6 0%,transparent 60%),linear-gradient(170deg,#168eaa,#43b4a5 42%,#b1b7ae 90%);box-shadow:0 -.35cqw 2.4cqw #7000f4a8,inset 0 0 2.5cqw #1b61792b}
-.label{position:absolute;pointer-events:none;z-index:1;white-space:nowrap;color:#e8ecf4;font-family:Poppins,Arial,sans-serif;font-weight:400;transform:translateY(-50%);left:29%;top:18.55%;font-size:3.58cqw;line-height:1.16}
-button{appearance:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;left:22%;top:6%;width:63%;height:25%;border-radius:99cqw;background:transparent;cursor:pointer}
+.card{border:max(1px,calc(.35 * var(--unit))) solid #f7f7ff}
+.card{left:50%;top:65%;width:46%;height:31%;border-radius:calc(5.5 * var(--unit));background:radial-gradient(ellipse at 56% 120%,#d5c8b6 0%,transparent 60%),linear-gradient(170deg,#168eaa,#43b4a5 42%,#b1b7ae 90%);box-shadow:0 -calc(.35 * var(--unit)) calc(2.4 * var(--unit)) #7000f4a8,inset 0 0 calc(2.5 * var(--unit)) #1b61792b}
+.label{position:absolute;pointer-events:none;z-index:1;white-space:nowrap;color:#e8ecf4;font-family:Poppins,Arial,sans-serif;font-weight:400;transform:translateY(-50%);left:29%;top:calc(.1855 * var(--photo-height));font-size:calc(3.58 * var(--unit));line-height:1.16}
+button{appearance:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;left:22%;top:calc(.06 * var(--photo-height));width:63%;height:calc(.25 * var(--photo-height));border-radius:calc(99 * var(--unit));background:transparent;cursor:pointer}
 button svg{width:auto;aspect-ratio:1;height:56%;right:6.5%;top:22%;transform:rotate(34deg)}
 .wide{display:none}
 .compact{display:inline}
 .edge use:first-child{stroke-width:21}
 .edge use:last-child{stroke-width:10}
 }
-.card{display:grid;place-items:center;color:#06021c;font:400 1.72cqw/1.48 Poppins,sans-serif;letter-spacing:.025em}
+.card{display:grid;place-items:center;color:#06021c;font:400 calc(1.72 * var(--unit))/1.48 Poppins,sans-serif;letter-spacing:.025em}
 .card h2{font:700 1em/1.45 Poppins,sans-serif;letter-spacing:.02em;margin:0 0 .15em}
 .card ul{list-style:none;margin:0;padding:0}
 .card li{display:flex;gap:.48em;align-items:center}
@@ -52,22 +53,22 @@ button svg{width:auto;aspect-ratio:1;height:56%;right:6.5%;top:22%;transform:rot
 .plant button{inset:0;width:100%;height:100%;border-radius:20%;display:block}
 .plant canvas{display:block;width:100%;height:100%;pointer-events:none}
 .plant button:focus-visible{outline-offset:2px}
-#species{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;padding:.52em 1.12em;color:#e8ecf4;background:#100829;border:1px solid #d6bfff;border-radius:1em;box-shadow:0 .32em 1em #06021c80;text-align:center;font:400 1.28cqw/1.34 Poppins,sans-serif}
+#species{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;padding:.52em 1.12em;color:#e8ecf4;background:#100829;border:1px solid #d6bfff;border-radius:1em;box-shadow:0 .32em 1em #06021c80;text-align:center;font:400 calc(1.28 * var(--unit))/1.34 Poppins,sans-serif}
 #species i{display:block;color:#a5f5ed}
 #species:after{content:"";position:absolute;top:100%;left:50%;width:.5em;height:.5em;background:#100829;transform:translate(-50%,-50%) rotate(45deg);border:solid #d6bfff;border-width:0 1px 1px 0}
 @media(max-width:767px){
-.card{font-size:3.46cqw;line-height:1.32;letter-spacing:0}
+.card{font-size:calc(3.46 * var(--unit));line-height:1.32;letter-spacing:0}
 .card h2{letter-spacing:0;line-height:1.3}
 .plant{left:9.1%;bottom:3%;width:14%}
-#species{font-size:3.32cqw;left:50%}
+#species{font-size:calc(3.32 * var(--unit));left:50%}
 }
 #species{bottom:162%}
-#species:before{content:"";position:absolute;left:0;right:0;top:100%;height:6.2cqw}
+#species:before{content:"";position:absolute;left:0;right:0;top:100%;height:calc(6.2 * var(--unit))}
 @media(max-width:767px){
 #species{left:79%;padding:.46em .86em}
 #species:after{left:38%}
-#species:before{height:10.5cqw}
-.card{font-size:3.31cqw}
+#species:before{height:calc(10.5 * var(--unit))}
+.card{font-size:calc(3.31 * var(--unit))}
 }
 
 .plant canvas{position:absolute;width:130.8642%;height:168.7831%;bottom:0;left:-15.4321%}
@@ -76,16 +77,16 @@ button svg{width:auto;aspect-ratio:1;height:56%;right:6.5%;top:22%;transform:rot
 #medusa{inset:0;width:100%;height:100%;border-radius:45%}
 #medusa svg{inset:0;width:100%;height:100%;overflow:visible;opacity:var(--rest);transform:none;pointer-events:none}
 #medusa[aria-expanded=true] svg{opacity:1}
-#jelly-name{position:absolute;top:108%;left:50%;transform:translateX(-50%);width:max-content;padding:.52em 1.12em;color:#e8ecf4;background:#100829;border:1px solid #d6bfff;border-radius:1em;box-shadow:0 .32em 1em #06021c80;text-align:center;font:400 1.28cqw/1.34 Poppins,sans-serif}
+#jelly-name{position:absolute;top:108%;left:50%;transform:translateX(-50%);width:max-content;padding:.52em 1.12em;color:#e8ecf4;background:#100829;border:1px solid #d6bfff;border-radius:1em;box-shadow:0 .32em 1em #06021c80;text-align:center;font:400 calc(1.28 * var(--unit))/1.34 Poppins,sans-serif}
 #jelly-name i{display:block;color:#a5f5ed}
-#jelly-name:before{content:"";position:absolute;bottom:100%;left:0;right:0;height:1.4cqw}
+#jelly-name:before{content:"";position:absolute;bottom:100%;left:0;right:0;height:calc(1.4 * var(--unit))}
 #jelly-name:after{content:"";position:absolute;top:0;left:50%;width:.5em;height:.5em;background:#100829;transform:translate(-50%,-50%) rotate(45deg);border:solid #d6bfff;border-width:1px 0 0 1px}
 @media(max-width:767px){
 #medusa{--swim-x:9%}
-#medusa:before{content:"";position:absolute;inset:-2cqw 0}
-#jelly-name{left:-.8cqw;transform:none;font-size:3.32cqw;padding:.46em .86em;top:118%}
-#jelly-name:before{height:2cqw}
-#jelly-name:after{left:9.8cqw}
+#medusa:before{content:"";position:absolute;inset:-calc(2 * var(--unit)) 0}
+#jelly-name{left:-calc(.8 * var(--unit));transform:none;font-size:calc(3.32 * var(--unit));padding:.46em .86em;top:118%}
+#jelly-name:before{height:calc(2 * var(--unit))}
+#jelly-name:after{left:calc(9.8 * var(--unit))}
 }
 </style>
 
@@ -125,7 +126,7 @@ button svg{width:auto;aspect-ratio:1;height:56%;right:6.5%;top:22%;transform:rot
 <path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4.2" filter="url(#soft)" d="M73 18Q90 34 82 53Q76 66 63 54L29 23"/>
 <path fill="none" stroke="#bedcff" stroke-width="4" filter="url(#soft)" d="M17 73Q23 63 48 70"/>
 </svg></button>
-<svg class="edge" id="contour" viewBox="0 0 2048 1403" aria-hidden="true">
+<svg class="edge" id="contour" preserveAspectRatio="none" viewBox="0 0 2048 1403" aria-hidden="true">
 <defs><path id="rim" d="M1190 634Q1321 613 1327 597Q1346 555 1367 576Q1415 611 1445 594Q1458 584 1483 593Q1510 605 1525 585Q1539 568 1566 584Q1589 598 1602 570Q1621 535 1650 573Q1681 617 1716 600Q1733 592 1754 602Q1802 623 1817 596Q1831 574 1869 598Q1902 618 1928 599Q1943 590 1964 603"/></defs>
 <g fill="none" stroke-linecap="round"><use href="#rim" stroke="#06021c" stroke-width="11"/><use href="#rim" stroke="#80fff3" stroke-width="5"/></g></svg>
 <div class="plant">
