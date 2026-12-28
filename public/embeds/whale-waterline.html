@@ -88,6 +88,23 @@ button svg{width:auto;aspect-ratio:1;height:56%;right:6.5%;top:22%;transform:rot
 #jelly-name:before{height:calc(2 * var(--unit))}
 #jelly-name:after{left:calc(9.8 * var(--unit))}
 }
+
+/* Desktop: remove the top 8.2% (93px at 1660px wide). The right edge
+   stays fixed. Taller frames take extra width from the left margin. */
+@media(min-width:768px){
+  main{
+    position:absolute;right:0;top:0;
+    width:clamp(100vw,159.018vh,108.94vw);
+    --photo-height:clamp(108.94%,68.502825vw,115%);
+    --cut:calc(.082 * var(--photo-height));
+  }
+  img,.edge{top:calc(-1 * var(--cut))}
+  .label{top:calc(.2302 * var(--photo-height) - var(--cut))}
+  button[aria-pressed]{top:calc(.1365 * var(--photo-height) - var(--cut))}
+  .jelly{left:calc(100% - 91vw);top:calc(.1482 * var(--photo-height) - 3.62vw);width:14.6vw}
+  .card{top:68%;height:26%}
+  .plant{left:calc(13%);bottom:6%;width:8.4vw}
+}
 </style>
 
 <main aria-label="Humpback whale">
