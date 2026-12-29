@@ -1020,16 +1020,12 @@ function GalleryHero() {
    each frame). The order button links the Wix store's product page; until
    the Slow Stream store is published and the product visible, PRINT.url is
    empty and the button shows without a link.
-   The sale (Greg, 2026-10-31, extended 2026-11-14 until the print has been
-   promoted): CA$100 crossed out over CA$69. */
+   One price, nothing crossed out (Greg, 2026-12-29). */
 const PRINT = {
   url: "https://www.slowstream.ca/product-page/framed-poster",
   name: "Framed Art Print",
   size: "12 \u00d7 16 in, black wood frame",
-  sale: {
-    price: "CA$69",
-    was: "CA$100",
-  },
+  price: "CA$70.00",
   // the artist's studio leads (Greg, 2026-10-31)
   shots: [
     { src: `${ASSETS}shadow-print-studio.jpg`, alt: "Shadow framed in black on a white studio wall between a wooden easel and a paint-covered worktable" },
@@ -1104,10 +1100,7 @@ function ShadowPrintCard() {
           <p className="print-card__desc">Collect Shadow in physical form: this black wooden frame holds a vibrant painting digitally remixed by the artist, printed on museum-quality matte paper.</p>
         </div>
         <div className="print-card__buy">
-          <span className="print-card__price">
-            <s className="print-card__was" aria-label={`Was ${PRINT.sale.was}`}>{PRINT.sale.was}</s>
-            <span aria-label={`now ${PRINT.sale.price}`}>{PRINT.sale.price}</span>
-          </span>
+          <span className="print-card__price">{PRINT.price}</span>
           <span className="print-card__size">{PRINT.size}</span>
           {PRINT.url ? (
             <a className="lot__cta print-card__cta" href={PRINT.url} target="_blank" rel="noopener noreferrer">{cta}</a>
