@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-CA">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="vikingr/helmet-photo-edbc6afe.webp">
 <!--Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -108,7 +109,7 @@ nav{display:flex;border:1px solid #aaa;border-radius:40px;padding:3px}nav button
 
 .stage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,#0004,#0001 50%,#0007),url(vikingr/silver-3e40b7e2.webp) center top/100% 200% no-repeat}.pair{width:min(67%,960px);display:grid;grid-template-columns:1fr 1fr;gap:2.3%;margin:auto}
 .slot{position:relative;aspect-ratio:1000/1333;overflow:hidden;border-radius:7% / 5.25%;box-shadow:0 12px 22px #000d,0 0 0 1px #efeef08c;cursor:zoom-in}
-.slot img{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:cover}
+.slot img,.slot svg.face{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:cover}
 .slot .photo{opacity:0}.show .face{opacity:0}.show .photo{opacity:1}.slot .blade{width:104.132%;height:auto;top:auto;bottom:0;left:-3.85%}
 .slot:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #f3f3f57a}
 .show .slot:after{box-shadow:inset 0 0 0 1.5px #f5f6fb}
@@ -117,7 +118,7 @@ footer{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:24px 5%;backgro
 dialog{background:black;color:white;border:1px solid #888;padding:12px;max-width:96vw;max-height:94svh;overscroll-behavior:contain}dialog::backdrop{background:#000e}dialog>button{display:block;position:sticky;top:0;background:#090909;z-index:2;padding:10px 20px;margin:0 0 10px auto}#large{width:min(78vw,65svh,700px);margin:auto}#large .slot{cursor:default;width:100%}#archive{width:1180px}
 @media(max-width:1150px){header{flex-wrap:wrap}#event{order:3;width:100%;justify-content:center}.pair{width:74%}}
 @media(max-width:760px){.pair{width:92%;gap:2.6%}header{justify-content:center;gap:14px}#event{flex-wrap:wrap;gap:9px 15px}h1{font-size:24px;text-align:center;width:100%}nav button{padding:0 12px;font-size:14px}.brand{text-align:center;font-size:18px}.brand small{font-size:11px}footer{grid-template-columns:1fr;gap:22px;font-size:15px}ul{display:grid;margin-bottom:0}li small{display:inline;margin-left:8px}.base button{margin:auto}.base{text-align:center}#time,#ticket{font-size:13px}#ticket{padding:12px 14px}}
-nav,.brand,#time,#ticket{white-space:nowrap}h1{font-size:clamp(22px,2vw,31px)}@media(min-width:1151px){h1{text-align:center}h1 i{display:block}}@media(prefers-reduced-motion:no-preference){.slot img{transition:opacity .25s ease}}
+nav,.brand,#time,#ticket{white-space:nowrap}h1{font-size:clamp(22px,2vw,31px)}@media(min-width:1151px){h1{text-align:center}h1 i{display:block}}@media(prefers-reduced-motion:no-preference){.slot img,.slot svg.face{transition:opacity .25s ease}}
  .case{position:relative;isolation:isolate;aspect-ratio:1000/1333;border-radius:5% / 3.75%;background:url(vikingr/silver-3e40b7e2.webp) center bottom/100% 200%;box-shadow:0 8px 22px #000,0 0 12px #ffffff15}.case:before{content:"";position:absolute;inset:clamp(1px,.17vw,3px);border-radius:inherit;background:linear-gradient(125deg,#131416,#020203 38%,#101113);box-shadow:inset 0 0 8px #000}.case .slot{position:absolute;inset:3%;width:94%;height:94%;box-shadow:0 0 0 1px #ffffff75,0 5px 10px #000}.pair{gap:1.9%}
 /* Keep the whole gold casting visible. Only photographs need a crop. */
 [hidden]{display:none!important}
@@ -201,6 +202,32 @@ dialog>button:first-child{min-height:44px}
  .compact main>header #event{gap:10px}
 }
 </style>
+<!-- Reuse the museum photograph inside the original card. Coordinates are in
+     the photograph's 683 by 909 view, with two openings for the silver sky. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <clipPath id="gjermundbu-outline" clipPathUnits="userSpaceOnUse">
+   <path clip-rule="evenodd" d="
+    M 343 166 Q 353 166 360 178 L 359 184
+    C 379 188 406 183 426 188 C 453 195 482 230 500 260
+    Q 522 295 536 339 L 540 343 L 544 419 L 549 421 L 552 442
+    Q 548 461 548 500 L 545 544 Q 547 561 541 565 L 534 564
+    L 529 558 L 512 558 C 508 607 486 643 455 663
+    C 427 681 397 689 372 694 Q 362 697 354 713
+    L 340 712 Q 333 700 319 696 C 286 689 254 680 225 662
+    C 188 639 168 605 162 562 L 128 561 L 123 536 L 121 484
+    L 124 453 L 129 450 L 127 442 Q 117 425 119 392
+    Q 121 339 134 294 L 142 288 Q 161 256 196 228
+    Q 240 194 322 174 L 330 174 Z
+    M 182 564 Q 183 561 193 561 L 297 558 Q 301 558 302 563
+    C 306 582 306 609 304 628 Q 304 634 298 633
+    C 246 626 196 604 182 564 Z
+    M 380 558 C 407 555 451 556 486 557 Q 491 557 489 562
+    C 474 598 432 622 381 629 Q 376 630 375 627
+    Q 365 598 378 561 Z"/>
+  </clipPath>
+ </defs>
+</svg>
 <main><div class=silver></div><header>
 <a class=brand target=_blank rel="noopener noreferrer" href="https://www.historiskmuseum.no/english/exhibitions/vikingr/index.html">VÍKINGR<small>Historisk Museum, Oslo</small></a>
 <div id=event><h1>Last Chance for Love <i>@FirstKnight</i></h1><div id=time>December 29 &amp; 30<br>11:00–16:00</div><a id=ticket target=_blank rel="noopener noreferrer" href="https://www.historiskmuseum.no/english/visit-us/">Get your tickets</a></div>
@@ -208,7 +235,14 @@ dialog>button:first-child{min-height:44px}
 <div class=silver></div>
 <div class=stage><div class=pair>
 <div class=case><button class=slot><img class=face src="vikingr/strength-before-beauty-081137e0.webp" alt="Strength Before Beauty • Everlasting VÍKINGR"><img class="photo blade" src="vikingr/swords-photo-a983c0f4.jpg" alt="Five swords in their museum case"></button></div>
-<div class=case><button class=slot><img class=face src="vikingr/diamond-of-the-grave-517965df.webp" alt="Diamond of the Grave ◦ Le Diamant du Passé"><img class=photo src="vikingr/helmet-photo-edbc6afe.webp" alt="Gjermundbu helmet in its museum case"></button></div>
+<div class=case><button class=slot>
+ <svg class="face" role="img" aria-label="Diamond of the Grave ◦ Le Diamant du Passé" viewBox="0 0 1018 1356">
+  <image href="vikingr/diamond-of-the-grave-517965df.webp" width="1018" height="1356"/>
+  <image href="vikingr/helmet-photo-edbc6afe.webp" width="683" height="909"
+         transform="translate(123.2 2.3) scale(1.127)" clip-path="url(#gjermundbu-outline)"/>
+ </svg>
+ <img class=photo src="vikingr/helmet-photo-edbc6afe.webp" alt="Gjermundbu helmet in its museum case">
+</button></div>
 </div></div><div class=silver></div><footer>
 <section><h2>Aging gracefully in many shades</h2><p>As iron rusts, it can form a mix of minerals.</p>
 <ul><li style="--hi:#8196b4;--lo:#192239"><span>Magnetite<small>Hard, blue-black</small></span></li><li style="--hi:#ffd58c;--lo:#99591e"><span>Goethite<small>Earthy, yellow-brown</small></span></li><li style="--hi:#ffa581;--lo:#b33e12"><span>Lepidocrocite<small>Crumbly, red-orange</small></span></li></ul></section>
@@ -289,11 +323,12 @@ function display(index){
   $('.pair').classList.toggle('show',!!index)
   nav.forEach((b,j)=>b.setAttribute('aria-pressed',String(index===j)))
   slots.forEach(b=>{
-    b.setAttribute('aria-label','Enlarge '+b.children[index].alt)
+    const item=b.children[index]
+    b.setAttribute('aria-label','Enlarge '+(item.alt || item.getAttribute('aria-label')))
     b.onclick=()=>{
       const div=document.createElement('div')
       div.className='slot'
-      div.append(b.children[index].cloneNode())
+      div.append(item.cloneNode(true))
       $('#large').classList.toggle('show',!!index)
       $('#large').replaceChildren(div)
       $('#zoom').showModal()
