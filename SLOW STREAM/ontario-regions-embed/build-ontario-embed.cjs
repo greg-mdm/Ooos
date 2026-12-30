@@ -72,20 +72,32 @@ const cards = cardOrder.map((id) => {
 const SPOKEN = { "Region of Halton": "Halton Region", "Region of Peel": "Peel Region", "Region of York": "York Region", "Region of Durham": "Durham Region" };
 const gtaCount = R.GTA_MUNICIPALITIES.reduce((n, g) => n + g.places.length, 0);
 
-const columns = columnOrder.filter((id) => id !== "gta").map((id) => {
+// On phones each panel is two running columns, so a short list is followed at
+// once by the next one with no gap under it (Greg, 2026-12-29). The groups are
+// split between two stacks of about equal length; on desktop the stacks
+// dissolve and --o keeps the original left-to-right order.
+const stacks = (split, items) => split.map((idx) => `            <div class="stack">
+${idx.map((i) => items[i]).join("\n")}
+            </div>`).join("\n");
+
+const columnItems = columnOrder.filter((id) => id !== "gta").map((id, i) => {
   const z = byId[id];
   const items = z.regions.map((r) => `<li data-region="${r.id}" data-zone="${id}" tabindex="0">${esc(r.name)}</li>`).join("");
-  return `          <div class="ecol" data-zone="${id}" style="--tint:${TINT[id]}">
+  return `          <div class="ecol" data-zone="${id}" style="--tint:${TINT[id]};--o:${i}">
             <p class="ecol__head">${COLUMN_HEAD[id]}</p>
             <ul class="rlist">${items}</ul>
           </div>`;
-}).join("\n");
+});
+// Northern then Southwestern; Eastern then Central
+const columns = stacks([[0, 2], [1, 3]], columnItems);
 
 const gtaZone = byId.gta;
-const gtaGroups = R.GTA_MUNICIPALITIES.map((g) => `              <div class="gta__group">
+const gtaItems = R.GTA_MUNICIPALITIES.map((g, i) => `              <div class="gta__group" style="--o:${i}">
                 <p class="gta__group-name">${esc(SPOKEN[g.group] || g.group)}</p>
                 <ul>${g.places.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-              </div>`).join("\n");
+              </div>`);
+// Toronto, Peel, Durham (12 places); Halton, York (13 places)
+const gtaGroups = stacks([[0, 2, 4], [1, 3]], gtaItems);
 const gtaPanel = `          <div class="ecol ecol--gta" data-zone="gta" style="--tint:${TINT.gta}">
             <div class="gta__lead">
               <p class="ecol__head">${COLUMN_HEAD.gta}</p>

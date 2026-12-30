@@ -48,10 +48,14 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
+  /* the Wix page does the scrolling: this frame never shows a bar of its own
+     (Greg, 2026-12-29); the script at the end fits the content to the frame */
+  html { scrollbar-width: none; overflow-x: hidden; }
+  html::-webkit-scrollbar { display: none; }
   body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--night); background: var(--cloud); -webkit-font-smoothing: antialiased; }
   a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--electric); outline-offset: 3px; }
 
-  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 48px); }
+  .wrap { max-width: 1270px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 48px); }
 
   /* the welcome, in Slow Stream's own voice: Poppins Light, large and
      unhurried, on its lavender to cloud grey; prose held to a 55 to 65
@@ -305,6 +309,8 @@
   .ecols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 18px; margin-top: 18px; }
   .ecol__head { display: flex; align-items: center; gap: 8px; margin: 0; padding-bottom: 10px; border-bottom: 1px solid rgba(196, 158, 250, .3); font-family: 'Montserrat', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #FFFFFF; }
   .ecol__head::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--tint); box-shadow: 0 0 0 1px rgba(255, 255, 255, .55); }
+  .stack { display: contents; }
+  .stack > * { order: var(--o); }
   .rlist { margin: 0 0 14px; padding: 0; list-style: none; }
   .rlist > li { position: relative; padding: 10px 0 10px 16px; border-bottom: 1px solid rgba(196, 158, 250, .3); font-size: .95rem; line-height: 1.35; color: var(--lilac-pale); cursor: pointer; transition: color .15s; }
   .rlist > li::before { content: "\203A"; position: absolute; left: 0; top: 8px; font-weight: 800; color: var(--lilac); }
@@ -328,13 +334,17 @@
     .zcards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ecols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ecol--gta { grid-template-columns: minmax(0, 1fr); }
-    .gta__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gta__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* two running columns: the next list starts right under the last */
+    .stack { display: flex; flex-direction: column; min-width: 0; }
+    .gta__groups .stack { gap: 18px; }
   }
   @media (max-width: 620px) {
     .zcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .zcard { min-height: 168px; padding: 16px 14px 36px; }
+    .zcard { min-height: 0; padding: 16px 14px 36px; }
+    .zcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .ecol__head { letter-spacing: .06em; }
     .zcard__sub { letter-spacing: .14em; }
-    .gta__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .map-title { flex-basis: 100%; }
   }
   @media (max-width: 340px) {
@@ -344,6 +354,13 @@
     .map__zone path, .zcard, .ecol li, .view, .map__peek-tag { transition: none; }
     .zcard.is-hot { transform: none; }
   }
+</style>
+
+<style id="ss-edge">
+/* Strip-matched edges. On slowstream.ca this frame sits inside a full-width Wix strip coloured #ECEBF6.
+   The page ground is that exact colour, so the frame edge blends with the strip. (No side fade: Greg, 2026-12-04.) */
+:root { --ss-edge: #ECEBF6; }
+html { background-color: var(--ss-edge); }
 </style>
 </head>
 <body>
@@ -709,8 +726,29 @@
     more.hidden = !open;
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.textContent = open ? "Show less" : "Read the full story";
+    fit();
     if (!open) document.getElementById("story-title").scrollIntoView({ block: "start", behavior: "smooth" });
   });
+
+  /* The Wix page scrolls, never this frame. When the frame is a little short
+     for the content, the content shrinks to fit (never below 80%, so it stays
+     readable). An opened story keeps its full size and may scroll. */
+  var MIN_FIT = 0.8;
+  function fit() {
+    var body = document.body, h = document.documentElement.clientHeight;
+    body.style.zoom = "1";
+    if (!h || !more.hidden && document.querySelector(".story").offsetParent) return;
+    var fits = function (z) { body.style.zoom = String(z); return body.getBoundingClientRect().height <= h + 1; };
+    if (fits(1)) return;
+    /* the largest size that fits */
+    var lo = MIN_FIT, hi = 1;
+    for (var i = 0; i < 7; i++) { var mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+    fits(lo);
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 </script>
 </body>
 </html>
