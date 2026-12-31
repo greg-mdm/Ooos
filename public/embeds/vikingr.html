@@ -538,7 +538,7 @@ header .brand{display:flex;align-items:center;gap:clamp(9px,1vw,17px);width:max-
 </main>
 <dialog id=zoom aria-label="Enlarged view"><button>Close ×</button><div id=large></div></dialog>
 <dialog id=info aria-label="Behind the cards"><button>Close ×</button></dialog>
-<dialog id=archive aria-label="Photos and field notes by Greg Long"><button>Close ×</button><section id=notes hidden></section></dialog>
+<dialog id=archive aria-label="Photos and field notes by @Ooo_GtL"><button>Close ×</button><section id=notes hidden></section></dialog>
 <template id="photoEssay"><style>*{box-sizing:border-box}:host{display:block;margin:0;background:#f9f6ef;color:#20122e;font:17px/1.55 Pop,sans-serif}.folio{max-width:1250px;margin:auto;padding:3vw 5vw}header,footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #af9d81;padding:14px 0}small,header{font:700 13px Pop;letter-spacing:.14em;text-transform:uppercase;color:#552a83}section{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:5%;margin:48px 0}h1,h2{font:normal clamp(38px,4.6vw,70px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:15px 0}h2{font-size:clamp(34px,3.6vw,54px)}button{cursor:zoom-in;background:transparent;padding:0;border:0;position:relative;display:block;width:100%}button:focus-visible{outline:4px solid #7525bc;outline-offset:4px}img{width:100%;display:block}.tag{position:absolute;inset:0}button:after{content:'+';color:white;position:absolute;bottom:10px;right:10px;width:34px;font:25px/34px Arial;background:#1a092dc9;border-radius:50%}.mid{background:#19052e;color:white;padding:5vw;display:grid;grid-template-columns: .8fr 1.2fr;align-items:center;gap:5%}.mid small{color:#ffdc92}.labels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}a{color:inherit;text-underline-offset:4px}footer{border-top:1px solid #af9d81;border-bottom:0;font-size:14px}dialog{padding:0;border:0;max-width:96vw;background:black}dialog::backdrop{background:#100721ee}dialog img{max-height:90vh;object-fit:contain}dialog button{position:absolute;right:10px;top:10px;width:48px;height:48px;color:white;background:#19052e;font-size:26px;cursor:pointer}dialog button:after{display:none}article{max-width:1110px;margin:auto}p{max-width:46ch} @media(max-width:760px){section,.mid{display:flex;flex-direction:column;gap:24px;margin:26px 0;align-items:stretch}.mid{padding:28px 6vw}header,small{font-size:11px}:host{font-size:16px}h1{font-size:42px}section:last-of-type{flex-direction:column-reverse}}
 
 :host{max-width:1500px;margin:auto}
@@ -551,6 +551,7 @@ dialog img{max-height:min(88svh,960px)}
 @media(max-width:760px){.mid{margin:0}.folio{padding:28px 6%}.folio:first-of-type{padding-top:12px}.labels{grid-template-columns:1fr}.folio:first-of-type h2{font-size:40px}footer{font-size:13px}}
 .selection{background:#030304;color:#faf9fc;padding:0 clamp(12px,2vw,26px) clamp(20px,3vw,40px)}
 .selection h2{font:700 clamp(17px,2vw,24px)/1.5 Pop,sans-serif;letter-spacing:.15em;margin:0 0 18px}
+.photo-credit{white-space:nowrap;text-transform:none;color:inherit;text-decoration:underline;text-underline-offset:.2em}
 .selection h2 span{font-weight:400;letter-spacing:.01em}
 .plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.25vw,16px)}
 .plates button{border:1px solid #95959b;overflow:hidden;border-radius:9px}
@@ -577,7 +578,7 @@ dialog img{max-height:min(88svh,960px)}
 
 .plates img{height:auto}
 </style>
-<div class="selection"><h2>Oslo <span>· Photographs by Greg Long</span></h2><div class="plates">
+<div class="selection"><h2>Oslo <span>· Photographs by <a class="photo-credit" href="https://www.instagram.com/ooo_gtl" target="_blank" rel="noopener noreferrer">@Ooo_GtL</a></span></h2><div class="plates">
 <button><img width="1080" height="1440" src="vikingr/01-gjermundbu-helmet-4dedcc28.webp" alt="The Gjermundbu Helmet, c. 950–1000 CE, in its glass museum case."></button>
 <button><img width="1080" height="1440" src="vikingr/02-five-swords-e93986f2.webp" alt="Five Viking Age swords. Gold decoration catches the light on the central hilt."></button>
 <button><img width="1080" height="1440" src="vikingr/03-keyhole-76dcbf85.webp" alt="A keyhole frames the VÍKINGR sign and three iron shield bosses."></button>
@@ -592,7 +593,7 @@ dialog img{max-height:min(88svh,960px)}
 <div class="folio"><article><small>VÍKINGR &nbsp; / &nbsp; The gallery wall</small><h2>A Time of Transition</h2>The wall text follows a shift in power through something small enough to carry in a pocket.
 <div class=labels><button><img src="vikingr/transition-671296d7.webp" alt="Norwegian and English text about towns, trade and royal coinage"></button><button><img src="vikingr/transition-detail-fd745053.webp" alt="Closer view of the English wall text A Time of Transition"></button></div></article>
 <section><div><small>Same day &nbsp; / &nbsp; Different exhibition</small><h2>Gay Coins</h2><p><i>From Sappho to PRIDE</i></p><p>Across the museum, a different question about money. Whose love stories do we miss when we look at the face on a coin?</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.historiskmuseum.no/english/exhibitions/exhibitions-archive/gay-coins/">Exhibition archive</a> · Closed 25 July 2023</p></div><button><img src="vikingr/gay-coins-a61e92d4.webp" alt="Gay Coins display panel with two coin portraits and a rainbow heading"></button></section>
-<footer><span>Photographs by Greg Long</span><span>Street and sculpture · Oslo byleksikon</span></footer></div>
+<footer><span>Photographs by <a class="photo-credit" href="https://www.instagram.com/ooo_gtl" target="_blank" rel="noopener noreferrer">@Ooo_GtL</a></span><span>Street and sculpture · Oslo byleksikon</span></footer></div>
 <dialog class="viewer" aria-label="Enlarged museum photograph"><div class="tools"><button class="turn previous" aria-label="Previous photograph">←</button><span class="counter" aria-live="polite"></span><button class="turn next" aria-label="Next photograph">→</button><button class="magnify" aria-pressed="false" aria-label="Magnify image">+</button><button class="dismiss">Close ×</button></div><img alt=""></dialog></template>
 <script>
 const $=s=>document.querySelector(s)
