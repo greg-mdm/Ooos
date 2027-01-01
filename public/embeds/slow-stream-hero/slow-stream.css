@@ -1,0 +1,173 @@
+/* Slow Stream / shared responsive page openings
+   The artwork, navigation and rail share one containing block.
+   The shop shares only the navigation styling. */
+@font-face{font-family:Raleway;src:url("fonts/raleway-400Regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Raleway;src:url("fonts/raleway-400Regular_Italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Raleway;src:url("fonts/raleway-700Bold.woff") format("woff");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{color-scheme:dark}
+body{background:#10041f;color:#f4f2ff;font:400 1rem/1.38 Raleway,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:#8edaf844}
+img,svg{display:block}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7df7ff;outline-offset:4px}
+.ss-opening{container-type:inline-size;container-name:opening;position:relative;width:100%;isolation:isolate;--silver:#e8ecf4;--ink:#0e0221;--lav:#e6e6fa}
+.ss-scene{position:relative;isolation:isolate;aspect-ratio:1270/489;overflow:hidden;background:#19042e}
+.ss-scene picture,.ss-scene picture img{display:block;position:absolute;inset:0;width:100%;height:100%}
+.ss-scene picture img{object-fit:cover;object-position:50% 100%}
+.ss-mast{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 15.25cqi 0 21cqi;min-height:clamp(70px,7.4cqi,142px);color:#f9f7ff;background:radial-gradient(ellipse 42% 190% at 65% 5%,#360a78 0%,transparent 79%),linear-gradient(110deg,#0e0320,#16042f 65%,#0a021e)}
+.ss-home .ss-mast{background:linear-gradient(100deg,#27064b22 0%,#2504466b 34%,#19032b6b 55%,#9e94dc4d 83%,#d5d7f157);box-shadow:inset 0 -1px #e8e1ff21}
+.ss-name{margin:0;display:flex;font-size:clamp(1.95rem,3.24cqi,4.75rem);font-style:italic;line-height:1.22;font-weight:400;letter-spacing:-.018em;white-space:nowrap}
+.ss-name a{padding-right:.11em;display:flex;min-height:44px;align-items:center;text-shadow:0 1px 2px #14042699}
+.ss-shop{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;text-align:center;min-height:max(44px,3.7cqi);min-width:clamp(142px,12cqi,262px);padding:.5em .96em;border:2px solid #fcfcff;border-radius:999px;white-space:nowrap;font:italic 400 clamp(1rem,1.38cqi,2rem)/1.15 Raleway,Arial,sans-serif;letter-spacing:.095em;color:#fff;background:linear-gradient(175deg,#24113f,#0c031c 75%);box-shadow:0 0 0 1px #200d3e,0 0 0 3px #bbaaf17a,inset 0 0 0 1px #9281cd68,0 0 10px 2px #76dfff60;transition:box-shadow .16s ease,color .16s ease,background-color .16s ease}
+/* Reuse the light rays above the tile's wave mark and its water below. */
+.ss-gallery .ss-shop,.ss-home .ss-shop:is(:hover,:focus-visible){
+ --shop-water:url("art/Slow-Stream-Chip.webp");
+ position:relative;isolation:isolate;overflow:hidden;
+ color:#f5ffff;text-shadow:0 1px 2px #001a34,0 0 4px #001932;
+ background:
+  radial-gradient(ellipse 52% 65% at 90% 0%,#59fffcb0,transparent 85%),
+  radial-gradient(ellipse 46% 90% at 0 90%,#00e3f5aa,transparent),
+  linear-gradient(178deg,#00cece54,#00455b82 37%,#00375796 68%,#00999e6b),
+  var(--shop-water) 50% 2.6% / 111% 390% no-repeat #004359;
+ border-color:#f7ffff;
+ box-shadow:0 0 0 2px #6228d9,0 0 0 3px #bbb2ff,0 0 10px 3px #72f6ff66,inset 0 0 0 1px #7eeced;
+}
+.ss-gallery .ss-shop::before,.ss-home .ss-shop:is(:hover,:focus-visible)::before{
+ content:"";position:absolute;inset:69% 0 0;z-index:-1;pointer-events:none;
+ background:var(--shop-water) center 88% / 111% 670% no-repeat;
+ mix-blend-mode:screen;opacity:.9;mask-image:linear-gradient(transparent,#000 83%);
+}
+.ss-gallery .ss-shop:is(:hover,:focus-visible){box-shadow:0 0 0 2px #190631,0 0 0 4px #9deaff,0 0 14px 3px #49e1ff60}
+.ss-shop:active{box-shadow:inset 0 2px 6px #060118a6,0 0 0 1px white}
+.ss-compass,.ss-waves{display:none}
+.ss-signature{position:relative;display:flex;align-items:center;justify-content:space-between;gap:2.6cqi;padding:1.37cqi 4cqi;min-height:7.2cqi;background:linear-gradient(135deg,#16052c,#1c0631 50%,#120322);box-shadow:inset 0 1px #bbaeeb32,inset 0 -1px #b6a2e643;line-height:1.38}
+.ss-maker,.ss-fact{display:flex;align-items:center}
+.ss-maker{gap:1.35cqi}
+.ss-maker img{width:clamp(72px,7.55cqi,173px)}
+.ss-byline{border-left:1px solid #aaa4cb66;padding-left:1.35cqi;white-space:nowrap}
+.ss-byline strong{display:block;text-transform:uppercase;font-size:clamp(.875rem,1.12cqi,1.5rem);letter-spacing:.106em}
+.ss-byline span{font-size:clamp(.875rem,1.06cqi,1.47rem);color:var(--silver)}
+.ss-info{display:grid;grid-template-columns:max-content;align-content:center;min-height:44px;row-gap:.3em;font-size:clamp(.6875rem,.9cqi,1.15rem);font-style:italic;color:#cdc6df}
+.ss-fact{gap:.55em;white-space:nowrap}
+.ss-fact svg{flex:none;stroke:currentColor;width:1.55em;height:1.3em;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ss-fact:first-child svg{fill:currentColor;stroke:none}
+.ss-maker:hover,.ss-info:hover{color:white;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ss-title{display:flex;justify-content:center;align-items:center;gap:.29em;background:#e6e6fa;color:#100320;font-size:clamp(1.625rem,3.27cqi,5rem);font-weight:400;line-height:1.15;letter-spacing:-.015em;min-height:8.3cqi;padding:.55em 0;margin:0;text-align:center}
+.ss-title b{display:block;width:.115em;height:.115em;background:currentColor;border-radius:50%}
+/* One case. The top and bottom rails are continuous. The coloured light
+   stays in the housing, with a cutout for each original linked image. */
+.ss-panel{position:relative;isolation:isolate;background:
+ linear-gradient(180deg,#09041bba 0%,transparent 13%,transparent 87%,#050117aa 100%),
+ radial-gradient(ellipse 38% 175% at 0 50%,#05588d 0%,transparent 80%),
+ radial-gradient(ellipse 25% 125% at 32% 54%,#57049a 0%,transparent 95%),
+ radial-gradient(ellipse 23% 143% at 54% 40%,#1d2ba4,transparent 82%),
+ linear-gradient(112deg,#051e3e 0%,#18082f 31%,#0f0245 55%,#4b00b6 100%);
+ padding:calc(4000cqi / 1270) calc(4250cqi / 1270)}
+.ss-panel::before,.ss-panel::after{content:"";position:absolute;left:0;right:0;z-index:2;height:clamp(4px,.55cqi,12px);background:
+ linear-gradient(90deg,#515579,#e9faff 9%,#908fc1 25%,#ecebff 37%,#8086bc 52%,#e6e7ff 68%,#857eaa 88%,#e0e7ff),
+ linear-gradient(#27243c,#f7feff 37%,#a5a7ce 55%,#303352 79%,#141125);background-blend-mode:multiply;pointer-events:none}
+.ss-panel::before{top:0;box-shadow:0 1px #e7eaffc4,0 2px 12px #070019}
+.ss-panel::after{bottom:0;transform:scaleY(-1);box-shadow:0 1px #ebe8ff9c,0 2px 9px #0c031a}
+.ss-chassis{--rim:clamp(6px,.94cqi,20px);--corner:clamp(14px,2.44cqi,52px);isolation:isolate;position:relative;display:grid;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:calc(3000cqi / 1270)}
+.ss-chassis::before,.ss-chassis::after{position:absolute;content:"";pointer-events:none}
+.ss-chassis::before{z-index:-2;inset:calc(-1 * var(--rim) - 2px);border-radius:var(--corner);background:linear-gradient(134deg,#e7feff,#75a4c0 9%,#434477 19%,#bbbfeb 31%,#827cd7 45%,#e5f0ff 50%,#7178b0 65%,#aca5d6 83%,#fafaff 91%,#545377);box-shadow:0 0 0 2px #070521cc,inset 0 1px 1px white,0 1px 0 3px #dfd6ff36}
+.ss-chassis::after{z-index:-1;inset:calc(-1 * var(--rim));border-radius:calc(var(--corner) - 2px);background:linear-gradient(110deg,#08324b,#1b102e 24%,#270b53 32%,#10124c 52%,#34145e 80%,#381663);box-shadow:inset 0 3px 6px #020214df,inset 0 -2px 5px #b8aeef59}
+.ss-socket{display:block;position:relative;isolation:isolate;aspect-ratio:1;border-radius:9.5%;min-width:0;background:#04041d;outline-offset:4px;--beam:#a6eeff}
+.ss-socket:nth-child(2){--beam:#d392ff}
+.ss-socket:nth-child(3){--beam:#aabfff}
+.ss-socket:last-child{aspect-ratio:2;border-radius:4.75% / 9.5%;--beam:#f4ecff}
+.ss-socket::before{content:"";position:absolute;inset:calc(-.56 * var(--rim));z-index:-1;border-radius:calc(9.5% + var(--rim)*.4);background:linear-gradient(165deg,#020016,#050313 67%,#2b214a);box-shadow:inset 0 0 0 1px #060321,inset 0 2px 5px 1px #02000c,0 1px 1px #b4b7ec99,0 -1px 1px #04001b}
+.ss-socket:last-child::before{border-radius:calc(4.75% + var(--rim)*.4) / calc(9.5% + var(--rim)*.4)}
+.ss-face{display:block;position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.ss-face::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #e0ddff61,inset 0 2px 5px #02001442;pointer-events:none}
+/* Original WebPs stay intact. Only the transparent shadow aprons sit under the trim.
+   The face starts at x20 y6 in both file formats. */
+.ss-face img{position:absolute;max-width:none;width:108.333333%;height:108.333333%;left:-4.166667%;top:-1.25%}
+.ss-socket:last-child img{width:104.166667%;left:-2.083333%}
+.ss-socket::after{position:absolute;inset:-1px;content:"";border-radius:inherit;pointer-events:none;box-shadow:0 0 0 1px #030015c2;transition:box-shadow .18s ease}
+.ss-socket:is(:hover,:focus-visible)::after{box-shadow:0 0 0 2px var(--beam),0 0 14px var(--beam)}
+.ss-socket:active .ss-face{filter:brightness(.85)}
+
+@container opening (min-width:721px) and (max-width:1000px){
+ .ss-mast{padding-inline:14cqi}
+ .ss-signature{padding-inline:3cqi;gap:1.6cqi;min-height:84px}
+ .ss-byline strong{letter-spacing:.055em}
+ .ss-maker img{width:7.4cqi}
+ .ss-byline span{font-size:.825rem}
+}
+@container opening (max-width:720px){
+ .ss-mast{min-height:clamp(70px,17.95cqi,94px);padding-inline:5cqi}
+ .ss-name{font-size:clamp(1.5rem,6.7cqi,2.55rem)}
+ .ss-shop{font-size:clamp(.875rem,3.7cqi,1.17rem);letter-spacing:.055em;min-width:clamp(112px,31cqi,169px);padding:.55em .72em}
+}
+@container opening (max-width:600px){
+ .ss-scene{aspect-ratio:2/3}
+ .ss-home .ss-mast{background:linear-gradient(115deg,#1f084347,#2708404d 58%,#aba6e237)}
+ .ss-compass,.ss-waves{display:block;position:absolute;height:auto}
+ .ss-compass{left:39%;width:22%;top:23.5%;border-radius:50%}
+ .ss-compass img{width:100%;height:auto}
+ .ss-waves{width:49%;left:25.5%;top:37.7%;pointer-events:none}
+}
+@container opening (max-width:720px){
+ .ss-signature{flex-direction:column;align-items:stretch;gap:3cqi;padding:4cqi 5cqi}
+ .ss-maker{gap:4cqi;justify-content:center}
+ .ss-maker img{width:clamp(62px,20cqi,116px)}
+ .ss-byline{padding-left:4cqi}
+ .ss-byline strong{font-size:clamp(.81rem,3.4cqi,1.13rem)}
+ .ss-byline span{font-size:clamp(.78rem,3.25cqi,1rem)}
+ .ss-info{justify-content:center;padding-top:3cqi;border-top:1px solid #b9acdf44;font-size:clamp(.6875rem,2.7cqi,.8125rem)}
+ .ss-fact{gap:.5em}
+ .ss-fact svg{width:1.5em;height:1.2em}
+ .ss-title{min-height:clamp(65px,15cqi,88px);font-size:clamp(1.07rem,4.77cqi,2rem);padding-inline:1cqi;letter-spacing:-.022em}
+ .ss-panel{padding:6cqi 4.3cqi}
+ .ss-chassis{grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqi;--corner:3.75cqi;--rim:1.9cqi}
+ .ss-socket:last-child{grid-column:1/-1;justify-self:center;width:100%;border-radius:4% / 8%}
+ .ss-socket:last-child::before{border-radius:4.4% / 8.8%}
+ .ss-chassis::before{border-radius:var(--corner) var(--corner) 5.5cqi 5.5cqi}
+ .ss-chassis::after{border-radius:calc(var(--corner) - 2px) calc(var(--corner) - 2px) 5cqi 5cqi}
+}
+@container opening (max-width:359px){
+ .ss-byline{white-space:normal}
+ .ss-shop{font-size:.875rem;letter-spacing:.02em;padding-inline:.68em}
+ .ss-name{font-size:6.95cqi}
+}
+@media(prefers-reduced-motion:reduce){*::after,*::before,*{transition:none!important}}
+@media(forced-colors:active){.ss-shop,.ss-socket{border:2px solid ButtonText}}
+
+
+/* A hosted page has a natural height. Inside a Wix frame we use the
+   space assigned by Wix, keeping the lower rail and every link in view.
+   Leave scrolling available if an editor sets an impractically small height. */
+.in-frame .ss-opening{display:flex;flex-direction:column;height:100vh}
+.in-frame .ss-scene{flex:1 0 auto;aspect-ratio:auto;min-height:max(225px,21cqi)}
+.in-frame .ss-signature,.in-frame .ss-gallery .ss-mast{flex:none}
+.in-frame .ss-scene picture img{object-position:50% clamp(100%,calc(45% - 3.1cqi),0px)}
+.in-frame .ss-gallery section{display:flex;flex-direction:column;flex:1 0 auto}
+.in-frame .ss-panel{flex:1 0 auto;display:flex;justify-content:center;align-items:center;container-type:size;min-height:clamp(140px,16cqi,220px);padding-block:min(3.1496063cqi,max(2.2cqi,7vh))}
+.in-frame .ss-chassis{width:min(100%,calc(500cqh / .924050633));gap:2.53164557%}
+@container opening (max-width:720px){
+ .in-frame .ss-panel{min-height:min(260px,68cqi);padding-block:6cqi}
+}
+@media(max-width:720px){
+ .in-frame .ss-chassis{width:min(100%,calc(120cqh / 1.013129));column-gap:3.2822757%;row-gap:calc(min(100cqi,118.445cqh)*.032822757)}
+}
+@container opening (max-width:600px){
+ .in-frame .ss-scene{min-height:max(315px,83cqi)}
+ .in-frame .ss-scene picture img{object-position:50% 50%}
+ .in-frame .ss-waves{width:min(49cqi,29vh);left:50%;transform:translateX(-50%);top:37.7%}
+ .in-frame .ss-compass{width:min(22cqi,12vh);left:50%;transform:translateX(-50%);top:23.5%}
+}
+/* Keep room for the lightbox on ultrawide, shallow embeds. */
+@media(min-width:1271px) and (min-aspect-ratio: 254/100){
+ .in-frame .ss-mast{min-height:clamp(76px,18.84vh,142px)}
+ .in-frame .ss-name{font-size:clamp(2.5rem,8.25vh,4.5rem)}
+ .in-frame .ss-shop{font-size:clamp(1.09rem,3.53vh,2rem);min-height:max(44px,9.4vh);min-width:clamp(152px,30.55vh,265px)}
+ .in-frame .ss-title{min-height:clamp(86px,21.12vh,170px);font-size:clamp(2.6rem,8.32vh,5rem)}
+}
+/* Keep the header clear of the top point of the wide wave artwork. */
+@container opening (min-width:601px) and (max-width:720px){
+ .ss-home .ss-mast{min-height:64px}
+ .ss-home .ss-name{font-size:1.95rem}
+ .ss-home .ss-shop{font-size:1rem;min-width:142px}
+}
