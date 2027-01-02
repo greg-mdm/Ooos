@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ooo! Sticky Art · Micro De Luxe</title>
+  <style>
+    @font-face {font-family:"Mochiy Pop One"; src:url("assets/mochiy-pop-one-latin-400-normal.woff2") format("woff2"); font-weight:400; font-display:swap}
+    @font-face {font-family:Poppins; src:url("assets/poppins-latin-400-normal.woff2") format("woff2"); font-weight:400; font-display:swap}
+    @font-face {font-family:Poppins; src:url("assets/poppins-latin-600-normal.woff2") format("woff2"); font-weight:600; font-display:swap}
+    @font-face {font-family:Poppins; src:url("assets/poppins-latin-700-normal.woff2") format("woff2"); font-weight:700; font-display:swap}
+    :root {
+      --egg:#F0F4F5;
+      --portal:#4B00B6;
+      --indigo:#06021C;
+      --velvet:#0A0A0A;
+      --cyan:#4FBBE3;
+      --silver:#E8ECF4;
+    }
+    * {box-sizing:border-box}
+    body,h2,p {margin:0}
+    body {font:400 20px/1.4 Poppins,sans-serif; color:var(--indigo); background:var(--egg)}
+    main {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,1270px); margin-inline:auto}
+    section,.star {display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-width:0}
+    section {min-height:700px; padding:32px 12px; overflow-wrap:anywhere}
+    img {display:block; max-width:100%; height:auto}
+    h2,p {text-wrap:balance}
+    a {color:inherit; text-decoration:none; max-width:100%}
+    a:focus-visible {outline:3px solid var(--portal); outline-offset:5px}
+    .badge {width:300px}
+    .abundance h2 {font:400 clamp(39px,4vw,48px)/1.3 "Mochiy Pop One",sans-serif; color:var(--portal); margin:20px 0 31px; letter-spacing:-.025em}
+    .art {display:flex; gap:clamp(8px,1.9vw,24px); max-width:100%}
+    .art img {width:220px; min-width:0; aspect-ratio:1; object-fit:contain}
+    .gems {gap:34px; margin-top:12px}
+    .gems img {width:120px}
+    .abundance p {font-size:24px; font-weight:600; margin-top:25px}
+    .micro {background:var(--velvet) url("assets/black-velvet.webp") center/cover; color:var(--silver)}
+    .micro a:focus-visible {outline-color:var(--silver)}
+    .intro {font-weight:600; line-height:1.5}
+    .micro h2 {font:700 clamp(42px,4.6vw,56px)/1.16 Poppins,sans-serif; letter-spacing:-.028em; color:var(--cyan); margin:7px 0 12px}
+    .star img {width:380px}
+    .micro p {margin:8px 0 24px}
+    .shop {display:inline-flex; align-items:center; justify-content:center; background:var(--cyan); color:var(--indigo); min-height:54px; padding:12px 36px; font-size:18px; font-weight:600; border-radius:999px}
+    @media (hover:hover) {
+      .star:hover .intro, .shop:hover {text-decoration:underline; text-underline-offset:.19em}
+    }
+    @media (max-width:991px) {
+      body {font-size:18px}
+      section {padding:32px 8px}
+      .badge {width:220px}
+      .abundance h2 {font-size:32px; margin:19px 0 23px}
+      .art {gap:clamp(4px,calc(100vw - 316px),16px)}
+      .art img {width:150px}
+      .gems {gap:24px; margin-top:12px}
+      .gems img {width:84px}
+      .abundance p {font-size:20px; margin-top:22px}
+      .micro h2 {font-size:36px; margin:8px 0 11px}
+      .star img {width:260px}
+      .micro p {margin:9px 0 20px}
+      .shop {min-height:50px; padding:12px 30px}
+    }
+    @media (max-width:759px) {
+      main {grid-template-columns:minmax(0,1fr)}
+      section {min-height:536px; padding-block:23px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="abundance" aria-labelledby="abundance">
+      <img class="badge" src="assets/ooo-sticky-art-badge.webp" width="1611" height="459" alt="Ooo! Sticky Art">
+      <h2 id="abundance">Abundance for all</h2>
+      <div class="art">
+        <img src="assets/peppermint-heart-macaroon.webp" width="220" height="220" alt="Peppermint-striped macaroon with a red glitter heart">
+        <img src="assets/token-treat-dollar.webp" width="220" height="220" alt="Peppermint token with a silver dollar sign and a rock candy edge">
+      </div>
+      <div class="art gems">
+        <img src="assets/cyan-crystal-diamond.webp" width="120" height="120" alt="Cyan crystal diamond">
+        <img src="assets/glitter-grapes-one-bunch.webp" width="120" height="120" alt="Bunch of glittery purple grapes">
+      </div>
+      <p>Admire it? Acquire it!</p>
+    </section>
+    <section class="micro" aria-labelledby="micro">
+      <a class="star" href="https://www.slowstream.ca/product-page/bubble-free-stickers" target="_top" aria-labelledby="intro micro">
+        <span class="intro" id="intro">The Breakout Star</span>
+        <h2 id="micro">MICRO DE LUXE</h2>
+        <img src="assets/micro-de-luxe-breakout-star.webp" width="380" height="380" alt="Micro De Luxe, a fluffy blue creature with amber eyes">
+      </a>
+      <p>Couture attitude. Everyday carry.</p>
+      <a class="shop" href="https://www.slowstream.ca/shop" target="_top">Style Your Stuff</a>
+    </section>
+  </main>
+</body>
+</html>

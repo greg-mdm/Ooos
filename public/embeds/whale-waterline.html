@@ -55,6 +55,8 @@ button svg{width:auto;aspect-ratio:1;height:56%;right:6.5%;top:22%;transform:rot
 .plant button:focus-visible{outline-offset:2px}
 #species{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;padding:.52em 1.12em;color:#e8ecf4;background:#100829;border:1px solid #d6bfff;border-radius:1em;box-shadow:0 .32em 1em #06021c80;text-align:center;font:400 calc(1.28 * var(--unit))/1.34 Poppins,sans-serif}
 #species i{display:block;color:#a5f5ed}
+#species .flow{display:block;max-width:9.4em;margin:.28em auto 0;text-wrap:balance}
+.plant:has(#species:not([hidden])){z-index:4}
 #species:after{content:"";position:absolute;top:100%;left:50%;width:.5em;height:.5em;background:#100829;transform:translate(-50%,-50%) rotate(45deg);border:solid #d6bfff;border-width:0 1px 1px 0}
 @media(max-width:767px){
 .card{font-size:calc(3.46 * var(--unit));line-height:1.32;letter-spacing:0}
@@ -65,7 +67,7 @@ button svg{width:auto;aspect-ratio:1;height:56%;right:6.5%;top:22%;transform:rot
 #species{bottom:162%}
 #species:before{content:"";position:absolute;left:0;right:0;top:100%;height:calc(6.2 * var(--unit))}
 @media(max-width:767px){
-#species{left:79%;padding:.46em .86em}
+#species{bottom:129%;left:79%;padding:.46em .86em}
 #species:after{left:38%}
 #species:before{height:calc(10.5 * var(--unit))}
 .card{font-size:calc(3.31 * var(--unit))}
@@ -219,6 +221,7 @@ button svg{width:auto;aspect-ratio:1;height:56%;right:6.5%;top:22%;transform:rot
 @media(max-width:767px) and (min-aspect-ratio:4/7) and (max-aspect-ratio:4/5){
   .card{bottom:6%;min-height:0;padding:3vw 0;font-size:4vw;line-height:1.36}
   .plant{bottom:3%;width:21%}
+  #species{bottom:clamp(116%,calc(47vh - 46vw),145%)}
   .jelly{left:18%;width:38%;top:50%}
   #jelly-name{font-size:3.5vw;bottom:133%}
   #water-sound{top:52%}
@@ -268,7 +271,7 @@ button svg{width:auto;aspect-ratio:1;height:56%;right:6.5%;top:22%;transform:rot
 <g fill="none" stroke-linecap="round"><use href="#rim" stroke="#06021c" stroke-width="11"/><use href="#rim" stroke="#80fff3" stroke-width="5"/></g></svg>
 <div class="plant">
 <button id="kelp" type="button" aria-label="Winged Kelp" aria-describedby="species" aria-expanded="false" aria-controls="species"><canvas width="424" height="638" aria-hidden="true"></canvas></button>
-<div role="tooltip" id="species" hidden><strong>Winged Kelp</strong><i lang="la">Alaria esculenta</i></div>
+<div role="tooltip" id="species" hidden><strong>Winged Kelp</strong><i lang="la">Alaria esculenta</i><span class="flow">Kelp always goes with the flow.</span></div>
 </div>
 <div class="wake" aria-hidden="true"></div>
 <button id="water-sound" type="button" aria-label="Underwater sound" aria-pressed="false">
